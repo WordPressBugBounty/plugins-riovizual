@@ -1,0 +1,73 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "riovizual/post-table",
+  "title": "Post Table",
+  "category": "riovizual",
+  "keywords": [
+    "post",
+    "table",
+    "posts",
+    "blog",
+    "pro"
+  ],
+  "description": "Display WordPress posts in a paginated table. Available with RioVizual Pro.",
+  "supports": {
+    "html": false,
+    "anchor": false,
+    "customClassName": false,
+    "customCSS": false,
+    "align": true
+  },
+  "textdomain": "riovizual",
+  "editorScript": "file:./../../editor-script.js",
+  "attributes": {
+    "blockId": {
+      "type": "string",
+      "default": ""
+    },
+    "preview": {
+      "type": "boolean",
+      "default": false
+    },
+    "sourceType": {
+      "type": "string",
+      "default": "posts"
+    },
+    "sourceConfig": {
+      "type": "object",
+      "default": {}
+    },
+    "page": {
+      "type": "number",
+      "default": 1
+    },
+    "perPage": {
+      "type": "number",
+      "default": 12
+    },
+    "search": {
+      "type": "string",
+      "default": ""
+    },
+    "tableSettings": {
+      "type": "object",
+      "default": {}
+    },
+    "styleSettings": {
+      "type": "object",
+      "default": {}
+    },
+    "advancedSettings": {
+      "type": "object",
+      "default": {
+        "customClass": "",
+        "customCSS": ""
+      }
+    },
+    "tableColumns": {
+      "type": "array",
+      "default": []
+    }
+  }
+}

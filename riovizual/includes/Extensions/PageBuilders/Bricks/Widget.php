@@ -79,7 +79,7 @@ class Widget extends \Bricks\Element {
 			);
 		}
 		else {
-			echo '<div ' . $this->render_attributes( '_root' ) . '>' . do_shortcode( sprintf( '[riovizual id="%s"]', $table_id ) ) . '</div>';
+			echo '<div ' . $this->render_attributes( '_root' ) . '>' . do_shortcode( sprintf( '[riovizual id="%d"]', absint( $table_id ) ) ) . '</div>';
 		} 
 	}
 

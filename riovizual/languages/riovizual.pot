@@ -1,24 +1,25 @@
-# Copyright (C) 2025 WPRio
+# Copyright (C) 2026 WPRio
 # This file is distributed under the GPL-3.0.
 msgid ""
 msgstr ""
-"Project-Id-Version: RioVizual 3.0.0\n"
+"Project-Id-Version: RioVizual 3.1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/riovizual\n"
-"Last-Translator: WPRIO <EMAIL@ADDRESS>\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2025-12-30T08:51:02+00:00\n"
+"POT-Creation-Date: 2026-12-12T08:51:00+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: riovizual\n"
 
 #. Plugin Name of the plugin
 #: riovizual.php
-#: admin/Admin.php:38
 #: admin/Admin.php:39
-#: admin/Admin.php:101
+#: admin/Admin.php:40
+#: admin/Admin.php:102
+#: includes/Blocks/BlockPatterns.php:35
 msgid "RioVizual"
 msgstr ""
 
@@ -38,46 +39,112 @@ msgstr ""
 msgid "WPRio"
 msgstr ""
 
-#: admin/Admin.php:48
 #: admin/Admin.php:49
+#: admin/Admin.php:50
+#: admin/dashboard/dashboard.js:1
 msgid "Dashboard"
 msgstr ""
 
-#: admin/Admin.php:56
 #: admin/Admin.php:57
+#: admin/Admin.php:58
+#: admin/dashboard/dashboard.js:1
 msgid "Blocks"
 msgstr ""
 
-#: admin/Admin.php:64
 #: admin/Admin.php:65
-#: admin/Admin.php:73
+#: admin/Admin.php:66
+#: admin/Admin.php:74
+#: admin/dashboard/dashboard.js:1
 msgid "Tables"
 msgstr ""
 
-#: admin/Admin.php:72
+#: admin/Admin.php:73
 #: includes/PostTypes/TablesList.php:82
 msgid "Riovizual Tables"
 msgstr ""
 
-#: admin/Admin.php:82
 #: admin/Admin.php:83
+#: admin/Admin.php:84
 msgid "License"
 msgstr ""
 
-#: admin/Admin.php:91
 #: admin/Admin.php:92
+#: admin/Admin.php:93
+#: admin/dashboard/dashboard.js:1
 msgid "Free vs Pro"
 msgstr ""
 
-#: admin/Admin.php:102
+#: admin/Admin.php:103
 msgid "Get Riovizual Pro"
 msgstr ""
 
-#: includes/APIs/Rest/Controllers/DataSourceController.php:25
-msgid "Invalid URL provided."
+#: build/blocks/datatable/render.php:137
+msgid "This data table requires JavaScript to load."
 msgstr ""
 
-#: includes/Blocks/Blocks.php:49
+#: includes/APIs/Rest/Routes/DataTableRoutes.php:99
+msgid "This table's data source could not be verified. Reload the page and try again."
+msgstr ""
+
+#: includes/APIs/Rest/Routes/DataTableRoutes.php:270
+#: build/frontend-data-table.js:4
+#: build/index.js:5
+msgid "This table could not be loaded right now. Please try again later."
+msgstr ""
+
+#: includes/APIs/Rest/Routes/DataTableRoutes.php:339
+msgid "Export is not available for this source."
+msgstr ""
+
+#: includes/Blocks/BlockPatterns.php:96
+msgid "KPI Dashboard"
+msgstr ""
+
+#: includes/Blocks/BlockPatterns.php:97
+msgid "Numbered KPI table with trend % and status badges."
+msgstr ""
+
+#: includes/Blocks/BlockPatterns.php:117
+msgid "Leaderboard"
+msgstr ""
+
+#: includes/Blocks/BlockPatterns.php:118
+msgid "Top-N ranking with star-rating column."
+msgstr ""
+
+#: includes/Blocks/BlockPatterns.php:139
+msgid "Pricing comparison"
+msgstr ""
+
+#: includes/Blocks/BlockPatterns.php:140
+msgid "Plan-vs-plan feature checklist."
+msgstr ""
+
+#: includes/Blocks/BlockPatterns.php:160
+msgid "Contact list"
+msgstr ""
+
+#: includes/Blocks/BlockPatterns.php:161
+msgid "Searchable contacts with mailto links."
+msgstr ""
+
+#: includes/Blocks/BlockPatterns.php:181
+msgid "Inventory"
+msgstr ""
+
+#: includes/Blocks/BlockPatterns.php:182
+msgid "SKU/qty/status with footer totals."
+msgstr ""
+
+#: includes/Blocks/BlockPatterns.php:203
+msgid "Sales report"
+msgstr ""
+
+#: includes/Blocks/BlockPatterns.php:204
+msgid "Date / rep / amount with sortable columns."
+msgstr ""
+
+#: includes/Blocks/Blocks.php:89
 #: includes/Extensions/PageBuilders/Bricks/Settings.php:29
 #: includes/Extensions/PageBuilders/Bricks/Widget.php:37
 #: includes/Extensions/PageBuilders/Divi/Module.php:20
@@ -87,86 +154,95 @@ msgstr ""
 msgid "Riovizual"
 msgstr ""
 
-#: includes/Blocks/Renderer/RioVizualBlock.php:53
-msgid "No table data returned from the selected source."
-msgstr ""
-
-#: includes/DataSources/AbstractDataSource.php:29
-msgid "Failed to fetch remote file."
-msgstr ""
-
-#: includes/DataSources/CSV/RemoteCsvDataSource.php:65
-msgid "The CSV data is empty – no content found."
-msgstr ""
-
-#: includes/DataSources/CSV/RemoteCsvDataSource.php:88
-msgid "The CSV file is empty – no rows found."
-msgstr ""
-
-#: includes/DataSources/CSV/RemoteCsvDataSource.php:98
-msgid "The first row (header) is empty or invalid."
-msgstr ""
-
-#: includes/DataSources/DataSourceResolver.php:64
-msgid "Unsupported file type."
-msgstr ""
-
-#: includes/DataSources/Excel/RemoteExcelDataSource.php:24
-msgid "Excel parsing requires PhpSpreadsheet. Please install the dependency or convert the file to CSV."
-msgstr ""
-
-#: includes/DataSources/Excel/RemoteExcelDataSource.php:66
-msgid "Invalid Excel file URL."
-msgstr ""
-
-#: includes/DataSources/Excel/RemoteExcelDataSource.php:83
-msgid "Unable to create a temporary file for Excel parsing."
-msgstr ""
-
-#. translators: %s error message
-#: includes/DataSources/Excel/RemoteExcelDataSource.php:103
+#. translators: 1: source label (CSV / Google Sheet / etc), 2: file size, 3: cap size, 4: memory_limit.
+#: includes/DataSources/CsvDataSource.php:141
 #, php-format
-msgid "Failed to parse Excel file: %s"
+msgid "%1$s file is %2$s — exceeds the %3$s safety cap. Trim the file, split it into smaller chunks, or raise the rvh_dt_csv_max_size filter. (Server PHP memory_limit is %4$s — caps prevent the process from running out of memory.)"
 msgstr ""
 
-#: includes/DataSources/Excel/RemoteExcelDataSource.php:115
-msgid "The Excel file is empty – no data available."
+#. translators: 1: source label (CSV / Google Sheet / etc), 2: error message returned by WP HTTP.
+#: includes/DataSources/CsvDataSource.php:179
+#, php-format
+msgid "Could not reach the %1$s URL: %2$s"
 msgstr ""
 
-#: includes/DataSources/Excel/RemoteExcelDataSource.php:126
-msgid "The Excel file is missing a valid header row."
+#. translators: 1: source label, 2: HTTP status code.
+#: includes/DataSources/CsvDataSource.php:194
+#, php-format
+msgid "%1$s URL returned HTTP %2$d. Check the URL is publicly accessible."
 msgstr ""
 
-#: includes/DataSources/Excel/RemoteExcelDataSource.php:184
-msgid "The Excel file contains no data rows (only headers or empty rows)."
+#. translators: 1: source label, 2: content type returned.
+#: includes/DataSources/CsvDataSource.php:231
+#, php-format
+msgid "URL did not return %1$s data — got %2$s. Make sure the URL points to a valid file."
 msgstr ""
 
-#: includes/DataSources/GoogleSheets/PublishedSheetDataSource.php:30
-msgid "Invalid Google Sheet URL."
+#. translators: 1: source label, 2: cap in MB.
+#: includes/DataSources/CsvDataSource.php:247
+#, php-format
+msgid "Remote %1$s is larger than the %2$s MB safety cap. Trim the file or raise the rvh_dt_csv_max_size filter."
 msgstr ""
 
-#: includes/DataSources/JSON/RemoteJsonDataSource.php:37
-msgid "Invalid JSON format"
+#: includes/DataSources/CsvDataSource.php:260
+msgid "Local file path is not permitted. Use a file inside the WordPress uploads directory."
 msgstr ""
 
-#: includes/DataSources/JSON/RemoteJsonDataSource.php:45
-msgid "Invalid input: Please provide data in a tabular array format."
+#: includes/DataSources/CsvDataSource.php:421
+msgid "This Google Sheet is private. Open it in Google Sheets and choose File → Share → Anyone with the link can view, or File → Share → Publish to web."
 msgstr ""
 
-#: includes/DataSources/JSON/RemoteJsonDataSource.php:53
-msgid "The JSON file is empty – no data available."
+#: includes/DataSources/CsvDataSource.php:422
+msgid "URL returned an HTML page instead of CSV. If this is a Google Sheet, set \"Anyone with the link can view\"; for GitHub, use the raw.githubusercontent.com URL."
 msgstr ""
 
-#: includes/DataSources/JSON/RemoteJsonDataSource.php:63
-msgid "Unable to determine table headers from JSON data."
+#. translators: 1: source label, 2: row number the author requested.
+#: includes/DataSources/CsvDataSource.php:547
+#, php-format
+msgid "Header row %2$d is past the end of the %1$s. Lower the \"Header row\" value to point at an existing row."
 msgstr ""
 
-#: includes/DataSources/JSON/RemoteJsonDataSource.php:76
-msgid "Invalid row format – each item must be an object with key/value pairs."
+#. translators: 1: source label, 2: comma-separated list of duplicate column names.
+#: includes/DataSources/CsvDataSource.php:593
+#, php-format
+msgid "%1$s has duplicate column name(s): %2$s. Each header must be unique."
 msgstr ""
 
-#: includes/DataSources/Query/QueryDataSource.php:22
-msgid "Query data source is not implemented yet."
+#: includes/DataSources/DataSourceAbstract.php:59
+#: includes/DataSources/DataSourceAbstract.php:297
+msgid "Remote URL must be a public http(s) URL on a public host."
+msgstr ""
+
+#: includes/DataSources/DataSourceAbstract.php:229
+msgid "File not found in the Media Library uploads folder. It may have been deleted or renamed — pick the file again."
+msgstr ""
+
+#: includes/DataSources/DataSourceAbstract.php:319
+msgid "Too many redirects."
+msgstr ""
+
+#. translators: %s — error message from WP HTTP
+#: includes/DataSources/JsonDataSource.php:82
+#, php-format
+msgid "JSON request failed: %s"
+msgstr ""
+
+#. translators: %d — HTTP status code
+#: includes/DataSources/JsonDataSource.php:93
+#, php-format
+msgid "JSON endpoint returned HTTP %d."
+msgstr ""
+
+#. translators: %s: cap in MB.
+#: includes/DataSources/JsonDataSource.php:104
+#, php-format
+msgid "JSON response is larger than the %s MB safety cap. Adjust the endpoint to paginate, or raise the rvh_dt_json_max_size filter."
+msgstr ""
+
+#. translators: %s — JSON error message
+#: includes/DataSources/JsonDataSource.php:115
+#, php-format
+msgid "JSON endpoint returned invalid JSON: %s"
 msgstr ""
 
 #: includes/Extensions/PageBuilders/BeaverBuilder/includes/frontend.php:19
@@ -201,6 +277,7 @@ msgid "Select a Table"
 msgstr ""
 
 #: includes/Extensions/PageBuilders/Bricks/Widget.php:55
+#: build/index.js:2
 msgid "Table"
 msgstr ""
 
@@ -231,6 +308,7 @@ msgid "RioVizual is the most versatile WordPress table plugin designed for creat
 msgstr ""
 
 #: includes/Extensions/PageBuilders/Divi/Settings.php:40
+#: build/index.js:2
 msgid "Create New"
 msgstr ""
 
@@ -244,56 +322,44 @@ msgstr ""
 msgid "Create Table"
 msgstr ""
 
-#: includes/Feedback/Feedback.php:32
-msgid "Quick Feedback"
+#: includes/Notices/ChangelogNotice.php:23
+msgid "🎉 RioVizual 3.1.0 is here!"
 msgstr ""
 
-#: includes/Feedback/Feedback.php:35
-msgid "If you have a moment, please let us know why you are deactivating Riovizual:"
+#: includes/Notices/ChangelogNotice.php:25
+msgid "Introducing the brand-new DataTable block — built to display structured data with speed, flexibility, and full editor control."
 msgstr ""
 
-#: includes/Feedback/Feedback.php:39
-msgid "I no longer need the plugin"
+#: includes/Notices/ChangelogNotice.php:28
+msgid "✔ Create sortable and searchable tables"
 msgstr ""
 
-#: includes/Feedback/Feedback.php:43
-msgid "I only needed the plugin for a short period"
+#: includes/Notices/ChangelogNotice.php:29
+msgid "✔ Enable pagination for large datasets"
 msgstr ""
 
-#: includes/Feedback/Feedback.php:47
-msgid "The plugin broke my site"
+#: includes/Notices/ChangelogNotice.php:30
+msgid "✔ Customize styles without writing CSS"
 msgstr ""
 
-#: includes/Feedback/Feedback.php:51
-msgid "I couldn't get the plugin to work"
+#: includes/Notices/ChangelogNotice.php:31
+msgid "✔ Manage columns with ease inside the editor"
 msgstr ""
 
-#: includes/Feedback/Feedback.php:56
-msgid "I found a better plugin"
+#: includes/Notices/ChangelogNotice.php:35
+msgid "Try the new DataTable block"
 msgstr ""
 
-#: includes/Feedback/Feedback.php:59
-msgid "Please share which plugin"
+#: includes/Notices/ChangelogNotice.php:36
+msgid "Dismiss"
 msgstr ""
 
-#: includes/Feedback/Feedback.php:64
-msgid "It's a temporary deactivation"
+#: includes/Notices/Init.php:48
+msgid "RioVizual:"
 msgstr ""
 
-#: includes/Feedback/Feedback.php:69
-msgid "Other"
-msgstr ""
-
-#: includes/Feedback/Feedback.php:72
-msgid "Please share the reason"
-msgstr ""
-
-#: includes/Feedback/Feedback.php:79
-msgid "Skip & Deactivate"
-msgstr ""
-
-#: includes/Feedback/Feedback.php:80
-msgid "Cancel"
+#: includes/Notices/Init.php:49
+msgid "Please update RioVizual Pro to version 2.1.0 or later. Post and product tables from older Pro versions can't load for visitors with this version of RioVizual."
 msgstr ""
 
 #: includes/PostTypes/Table.php:54
@@ -301,6 +367,9 @@ msgid "Name"
 msgstr ""
 
 #: includes/PostTypes/Table.php:62
+#: admin/dashboard/dashboard.js:1
+#: build/index.js:1
+#: build/index.js:2
 msgid "Shortcode"
 msgstr ""
 
@@ -309,19 +378,3763 @@ msgid "Search Tables"
 msgstr ""
 
 #. translators: %s is the number of items moved to Trash.
-#: includes/PostTypes/TablesList.php:216
+#: includes/PostTypes/TablesList.php:231
 #, php-format
 msgid "%s item(s) moved to Trash."
 msgstr ""
 
 #. translators: %s is the number of items permanently deleted.
-#: includes/PostTypes/TablesList.php:221
+#: includes/PostTypes/TablesList.php:236
 #, php-format
 msgid "%s item(s) permanently deleted."
 msgstr ""
 
 #. translators: %s is the number of items restored from Trash.
-#: includes/PostTypes/TablesList.php:226
+#: includes/PostTypes/TablesList.php:241
 #, php-format
 msgid "%s item(s) restored."
+msgstr ""
+
+#: admin/dashboard/dashboard.js:1
+msgid "Unlock Pro Features"
+msgstr ""
+
+#: admin/dashboard/dashboard.js:1
+msgid "Unlicensed"
+msgstr ""
+
+#: admin/dashboard/dashboard.js:1
+msgid "Activated"
+msgstr ""
+
+#: admin/dashboard/dashboard.js:1
+#: build/index.js:2
+msgid "Upgrade to Pro"
+msgstr ""
+
+#: admin/dashboard/dashboard.js:1
+msgid "Riovizual License"
+msgstr ""
+
+#: admin/dashboard/dashboard.js:1
+msgid "License is Active"
+msgstr ""
+
+#: admin/dashboard/dashboard.js:1
+msgid "License is not active"
+msgstr ""
+
+#: admin/dashboard/dashboard.js:1
+msgid "License Key"
+msgstr ""
+
+#: admin/dashboard/dashboard.js:1
+msgid "Deactivate"
+msgstr ""
+
+#: admin/dashboard/dashboard.js:1
+msgid "This license is currently tied to this workstation."
+msgstr ""
+
+#: admin/dashboard/dashboard.js:1
+msgid "Get Support"
+msgstr ""
+
+#: admin/dashboard/dashboard.js:1
+msgid "Manage License"
+msgstr ""
+
+#: admin/dashboard/dashboard.js:1
+msgid "License API Key"
+msgstr ""
+
+#: admin/dashboard/dashboard.js:1
+msgid "Enter your key (e.g. XXXX-XXXX-XXXX-XXXX)"
+msgstr ""
+
+#: admin/dashboard/dashboard.js:1
+msgid "Activate License"
+msgstr ""
+
+#: admin/dashboard/dashboard.js:1
+msgid "Activate your license to unlock updates, premium blocks, and priority support."
+msgstr ""
+
+#: admin/dashboard/dashboard.js:1
+msgid "Don't have a key? "
+msgstr ""
+
+#: admin/dashboard/dashboard.js:1
+msgid "Get one here"
+msgstr ""
+
+#: admin/dashboard/dashboard.js:1
+msgid "Enter Your Product Key"
+msgstr ""
+
+#: admin/dashboard/dashboard.js:1
+msgid "Documentation"
+msgstr ""
+
+#: admin/dashboard/dashboard.js:1
+msgid "Comprehensive guides and tutorials to help you get the most out of RioVizual."
+msgstr ""
+
+#: admin/dashboard/dashboard.js:1
+msgid "Read Guides"
+msgstr ""
+
+#: admin/dashboard/dashboard.js:1
+msgid "Browse Templates"
+msgstr ""
+
+#: admin/dashboard/dashboard.js:1
+msgid "Discover pre-built templates and examples to kickstart your projects."
+msgstr ""
+
+#: admin/dashboard/dashboard.js:1
+msgid "View Templates"
+msgstr ""
+
+#: admin/dashboard/dashboard.js:1
+msgid "Priority Support"
+msgstr ""
+
+#: admin/dashboard/dashboard.js:1
+msgid "Get fast, dedicated support from our expert team whenever you need help."
+msgstr ""
+
+#: admin/dashboard/dashboard.js:1
+msgid "Smooth Drag-and-Drop"
+msgstr ""
+
+#: admin/dashboard/dashboard.js:1
+msgid "75+ Premade Tables"
+msgstr ""
+
+#: admin/dashboard/dashboard.js:1
+msgid "20+ Table Elements"
+msgstr ""
+
+#: admin/dashboard/dashboard.js:1
+msgid "Fully Mobile Responsive"
+msgstr ""
+
+#: admin/dashboard/dashboard.js:1
+msgid "Welcome to RioVizual 3.1!"
+msgstr ""
+
+#: admin/dashboard/dashboard.js:1
+msgid "Build professional tables effortlessly and elevate your website's content to the next level. Our intuitive drag-and-drop table builder helps you create every form of table all within the Gutenberg editor!"
+msgstr ""
+
+#: admin/dashboard/dashboard.js:1
+msgid "Try creating a new table"
+msgstr ""
+
+#: admin/dashboard/dashboard.js:1
+msgid "Explore Features"
+msgstr ""
+
+#: admin/dashboard/dashboard.js:1
+msgid "Explore Resources"
+msgstr ""
+
+#: admin/dashboard/dashboard.js:1
+msgid "How are you liking RioVizual?"
+msgstr ""
+
+#: admin/dashboard/dashboard.js:1
+msgid "We are constantly working to improve. Your feedback helps us build a better experience for everyone."
+msgstr ""
+
+#: admin/dashboard/dashboard.js:1
+msgid "Write a Review"
+msgstr ""
+
+#: admin/dashboard/dashboard.js:1
+#: build/index.js:1
+msgid "Pro feature"
+msgstr ""
+
+#: admin/dashboard/dashboard.js:1
+msgid "View Docs"
+msgstr ""
+
+#: admin/dashboard/dashboard.js:1
+msgid "Pro feature — activate Pro to enable"
+msgstr ""
+
+#: admin/dashboard/dashboard.js:1
+msgid "Upgrade"
+msgstr ""
+
+#: admin/dashboard/dashboard.js:1
+msgid "Status"
+msgstr ""
+
+#: admin/dashboard/dashboard.js:1
+msgid "Plugin License"
+msgstr ""
+
+#: admin/dashboard/dashboard.js:1
+#: build/index.js:6
+msgid "Active"
+msgstr ""
+
+#: admin/dashboard/dashboard.js:1
+msgid "Expired"
+msgstr ""
+
+#: admin/dashboard/dashboard.js:1
+msgid "License API Key:"
+msgstr ""
+
+#: admin/dashboard/dashboard.js:1
+msgid "Paste your license key here..."
+msgstr ""
+
+#: admin/dashboard/dashboard.js:1
+msgid "Failed to process license action. Please try again."
+msgstr ""
+
+#: admin/dashboard/dashboard.js:1
+msgid "Don't have a key?"
+msgstr ""
+
+#: admin/dashboard/dashboard.js:1
+msgid "Expired on: "
+msgstr ""
+
+#: admin/dashboard/dashboard.js:1
+msgid "Expires on: "
+msgstr ""
+
+#: admin/dashboard/dashboard.js:1
+msgid "Table Builder Block"
+msgstr ""
+
+#: admin/dashboard/dashboard.js:1
+msgid "Explore the powerful capabilities of our flexible table builder. Compare our versions below."
+msgstr ""
+
+#: admin/dashboard/dashboard.js:1
+msgid "Elements"
+msgstr ""
+
+#: admin/dashboard/dashboard.js:1
+msgid "6"
+msgstr ""
+
+#: admin/dashboard/dashboard.js:1
+msgid "12"
+msgstr ""
+
+#: admin/dashboard/dashboard.js:1
+#: build/index.js:1
+#: build/index.js:6
+msgid "Text"
+msgstr ""
+
+#: admin/dashboard/dashboard.js:1
+#: build/index.js:1
+msgid "Image"
+msgstr ""
+
+#: admin/dashboard/dashboard.js:1
+#: build/index.js:1
+#: build/index.js:2
+msgid "Button"
+msgstr ""
+
+#: admin/dashboard/dashboard.js:1
+#: build/index.js:1
+msgid "List"
+msgstr ""
+
+#: admin/dashboard/dashboard.js:1
+#: build/index.js:1
+msgid "Icon"
+msgstr ""
+
+#: admin/dashboard/dashboard.js:1
+msgid "Advanced Text"
+msgstr ""
+
+#: admin/dashboard/dashboard.js:1
+msgid "Icon List"
+msgstr ""
+
+#: admin/dashboard/dashboard.js:1
+msgid "Icon Button"
+msgstr ""
+
+#: admin/dashboard/dashboard.js:1
+#: build/index.js:1
+msgid "Dual Button"
+msgstr ""
+
+#: admin/dashboard/dashboard.js:1
+#: build/index.js:1
+#: build/index.js:2
+msgid "Star Rating"
+msgstr ""
+
+#: admin/dashboard/dashboard.js:1
+#: build/index.js:1
+#: build/index.js:2
+msgid "Divider"
+msgstr ""
+
+#: admin/dashboard/dashboard.js:1
+msgid "Pricing Table Block"
+msgstr ""
+
+#: admin/dashboard/dashboard.js:1
+msgid "Explore the powerful capabilities of our flexible pricing table builder. Compare our versions below."
+msgstr ""
+
+#: admin/dashboard/dashboard.js:1
+msgid "Title & Subtitle"
+msgstr ""
+
+#: admin/dashboard/dashboard.js:1
+msgid "Price Element"
+msgstr ""
+
+#: admin/dashboard/dashboard.js:1
+msgid "Features List"
+msgstr ""
+
+#: admin/dashboard/dashboard.js:1
+msgid "Action Button"
+msgstr ""
+
+#: admin/dashboard/dashboard.js:1
+msgid "Media Element (image, icon)"
+msgstr ""
+
+#: admin/dashboard/dashboard.js:1
+msgid "Pricing Plan Toggle"
+msgstr ""
+
+#: admin/dashboard/dashboard.js:1
+msgid "Featured Column"
+msgstr ""
+
+#: admin/dashboard/dashboard.js:1
+msgid "Media(img/icon) support with Title Element"
+msgstr ""
+
+#: admin/dashboard/dashboard.js:1
+msgid "Original Price, Price Suffix and Dynamic Price Slider with Pricing Element"
+msgstr ""
+
+#: admin/dashboard/dashboard.js:1
+msgid "Icon support, Tooltip, Badge with Features Element"
+msgstr ""
+
+#: admin/dashboard/dashboard.js:1
+msgid "Icon support with Button Element"
+msgstr ""
+
+#: admin/dashboard/dashboard.js:1
+msgid "Background Image support for Column"
+msgstr ""
+
+#: admin/dashboard/dashboard.js:1
+#: build/index.js:2
+msgid "Ribbon Style"
+msgstr ""
+
+#: admin/dashboard/dashboard.js:1
+msgid "Pros and Cons Block"
+msgstr ""
+
+#: admin/dashboard/dashboard.js:1
+msgid "Explore the powerful capabilities of our flexible pros and cons builder. Compare our versions below."
+msgstr ""
+
+#: admin/dashboard/dashboard.js:1
+#: build/index.js:2
+msgid "Enable Schema"
+msgstr ""
+
+#: admin/dashboard/dashboard.js:1
+msgid "Default Responsive Settings"
+msgstr ""
+
+#: admin/dashboard/dashboard.js:1
+msgid "Header and Body Item Icon Placement"
+msgstr ""
+
+#: admin/dashboard/dashboard.js:1
+msgid "Title Separator"
+msgstr ""
+
+#: admin/dashboard/dashboard.js:1
+msgid "Flexible Header Positioning"
+msgstr ""
+
+#: admin/dashboard/dashboard.js:1
+msgid "Enable Stripe on Body Items"
+msgstr ""
+
+#: admin/dashboard/dashboard.js:1
+msgid "Advanced Border Styles with 8 Stunning Design Pattern"
+msgstr ""
+
+#: admin/dashboard/dashboard.js:1
+msgid "Extra Design Flexibility in Style Options"
+msgstr ""
+
+#: admin/dashboard/dashboard.js:1
+msgid "Data Table Block"
+msgstr ""
+
+#: admin/dashboard/dashboard.js:1
+msgid "Compare Data Table features in the free and Pro versions."
+msgstr ""
+
+#: admin/dashboard/dashboard.js:1
+msgid "Data Sources"
+msgstr ""
+
+#: admin/dashboard/dashboard.js:1
+msgid "2"
+msgstr ""
+
+#: admin/dashboard/dashboard.js:1
+msgid "5"
+msgstr ""
+
+#: admin/dashboard/dashboard.js:1
+msgid "CSV File"
+msgstr ""
+
+#: admin/dashboard/dashboard.js:1
+msgid "JSON File"
+msgstr ""
+
+#: admin/dashboard/dashboard.js:1
+#: build/index.js:6
+msgid "Microsoft Excel"
+msgstr ""
+
+#: admin/dashboard/dashboard.js:1
+#: build/index.js:6
+msgid "Google Sheets"
+msgstr ""
+
+#: admin/dashboard/dashboard.js:1
+#: build/index.js:6
+msgid "GitHub"
+msgstr ""
+
+#: admin/dashboard/dashboard.js:1
+msgid "Search, Sorting and Pagination"
+msgstr ""
+
+#: admin/dashboard/dashboard.js:1
+msgid "Export to CSV and JSON"
+msgstr ""
+
+#: admin/dashboard/dashboard.js:1
+msgid "Mobile Layouts (Scroll, Cards, Compact)"
+msgstr ""
+
+#: admin/dashboard/dashboard.js:1
+msgid "Visitor Filters"
+msgstr ""
+
+#: admin/dashboard/dashboard.js:1
+msgid "Row Grouping"
+msgstr ""
+
+#: admin/dashboard/dashboard.js:1
+msgid "Formula Columns and Footer Totals"
+msgstr ""
+
+#: admin/dashboard/dashboard.js:1
+msgid "Cell Transforms (Buttons, Star Ratings, Progress Bars)"
+msgstr ""
+
+#: admin/dashboard/dashboard.js:1
+msgid "Load More and Infinite Scroll"
+msgstr ""
+
+#: admin/dashboard/dashboard.js:1
+msgid "Export to Excel and Print"
+msgstr ""
+
+#: admin/dashboard/dashboard.js:1
+msgid "Post Table Block"
+msgstr ""
+
+#: admin/dashboard/dashboard.js:1
+msgid "Post Table is included in RioVizual Pro."
+msgstr ""
+
+#: admin/dashboard/dashboard.js:1
+msgid "Posts, Pages and Custom Post Types"
+msgstr ""
+
+#: admin/dashboard/dashboard.js:1
+msgid "Author, Date, Excerpt and Featured Image Columns"
+msgstr ""
+
+#: admin/dashboard/dashboard.js:1
+msgid "Category and Tag Filters"
+msgstr ""
+
+#: admin/dashboard/dashboard.js:1
+msgid "ACF, Meta Box and Pods Fields"
+msgstr ""
+
+#: admin/dashboard/dashboard.js:1
+msgid "Product Table Block"
+msgstr ""
+
+#: admin/dashboard/dashboard.js:1
+msgid "Product Table is included in RioVizual Pro."
+msgstr ""
+
+#: admin/dashboard/dashboard.js:1
+msgid "WooCommerce Products"
+msgstr ""
+
+#: admin/dashboard/dashboard.js:1
+msgid "Add to Cart in Every Row"
+msgstr ""
+
+#: admin/dashboard/dashboard.js:1
+msgid "Variation Picker and Quantity Box"
+msgstr ""
+
+#: admin/dashboard/dashboard.js:1
+msgid "Bulk Add to Cart"
+msgstr ""
+
+#: admin/dashboard/dashboard.js:1
+msgid "Quick View"
+msgstr ""
+
+#: admin/dashboard/dashboard.js:1
+msgid "Filter Sidebar"
+msgstr ""
+
+#: admin/dashboard/dashboard.js:1
+msgid "Product Schema"
+msgstr ""
+
+#: admin/dashboard/dashboard.js:1
+#: build/index.js:2
+msgid "Features"
+msgstr ""
+
+#: admin/dashboard/dashboard.js:1
+#: build/index.js:2
+msgid "Free"
+msgstr ""
+
+#: admin/dashboard/dashboard.js:1
+#: build/index.js:1
+#: build/index.js:2
+#: build/index.js:7
+msgid "Pro"
+msgstr ""
+
+#: admin/dashboard/dashboard.js:1
+#: build/index.js:2
+msgid "Table Builder"
+msgstr ""
+
+#: admin/dashboard/dashboard.js:1
+#: build/index.js:2
+msgid "Pricing Table"
+msgstr ""
+
+#: admin/dashboard/dashboard.js:1
+#: build/index.js:2
+msgid "Pros and Cons"
+msgstr ""
+
+#: admin/dashboard/dashboard.js:1
+#: build/index.js:6
+msgid "Data Table"
+msgstr ""
+
+#: admin/dashboard/dashboard.js:1
+#: build/index.js:9
+msgid "Post Table"
+msgstr ""
+
+#: admin/dashboard/dashboard.js:1
+#: build/index.js:9
+msgid "Product Table"
+msgstr ""
+
+#: admin/dashboard/dashboard.js:1
+msgid "UNLOCK PRO FEATURES"
+msgstr ""
+
+#: admin/dashboard/dashboard.js:1
+msgid "Limitless Design With Pro!"
+msgstr ""
+
+#: admin/dashboard/dashboard.js:1
+msgid "Unlock every table type, more data sources, and premium elements and templates."
+msgstr ""
+
+#: admin/dashboard/dashboard.js:1
+msgid "Post Table and Product Table"
+msgstr ""
+
+#: admin/dashboard/dashboard.js:1
+msgid "Excel, Google Sheets and GitHub sources"
+msgstr ""
+
+#: admin/dashboard/dashboard.js:1
+msgid "Monthly and yearly pricing toggle"
+msgstr ""
+
+#: admin/dashboard/dashboard.js:1
+msgid "More elements and templates"
+msgstr ""
+
+#: admin/dashboard/dashboard.js:1
+msgid "Plans for 1, 10, or unlimited sites"
+msgstr ""
+
+#: admin/dashboard/dashboard.js:1
+msgid "Buy Now"
+msgstr ""
+
+#: build/frontend-data-table.js:1
+#: build/index.js:2
+msgid "Fetching data from source — this only takes a moment."
+msgstr ""
+
+#: build/frontend-data-table.js:1
+#: build/frontend-data-table.js:4
+#: build/index.js:2
+#: build/index.js:5
+msgid "Loading data…"
+msgstr ""
+
+#: build/frontend-data-table.js:1
+#: build/index.js:2
+msgid "Search:"
+msgstr ""
+
+#: build/frontend-data-table.js:1
+#: build/index.js:2
+msgid "Type to filter rows…"
+msgstr ""
+
+#: build/frontend-data-table.js:1
+#: build/index.js:2
+msgid "Columns"
+msgstr ""
+
+#: build/frontend-data-table.js:1
+#: build/index.js:2
+#: build/index.js:6
+msgid "CSV"
+msgstr ""
+
+#: build/frontend-data-table.js:1
+#: build/index.js:2
+#: build/index.js:6
+msgid "JSON"
+msgstr ""
+
+#: build/frontend-data-table.js:1
+#: build/index.js:2
+msgid "Image preview"
+msgstr ""
+
+#: build/frontend-data-table.js:1
+#: build/index.js:2
+msgid "Close"
+msgstr ""
+
+#: build/frontend-data-table.js:1
+#: build/index.js:2
+msgid "Previous image"
+msgstr ""
+
+#: build/frontend-data-table.js:1
+#: build/index.js:2
+msgid "Next image"
+msgstr ""
+
+#. translators: 1: column label, 2: selected count
+#: build/frontend-data-table.js:2
+#: build/index.js:3
+#, js-format
+msgid "%1$s (%2$d)"
+msgstr ""
+
+#: build/frontend-data-table.js:2
+#: build/index.js:3
+msgid "Search…"
+msgstr ""
+
+#: build/frontend-data-table.js:2
+#: build/index.js:3
+msgid "No matches."
+msgstr ""
+
+#: build/frontend-data-table.js:2
+#: build/index.js:3
+msgid "No values available."
+msgstr ""
+
+#: build/frontend-data-table.js:2
+#: build/index.js:3
+#: build/index.js:6
+msgid "Clear"
+msgstr ""
+
+#: build/frontend-data-table.js:2
+#: build/index.js:2
+#: build/index.js:3
+#: build/index.js:5
+#: build/index.js:6
+#: build/index.js:7
+msgid "Cancel"
+msgstr ""
+
+#: build/frontend-data-table.js:2
+#: build/index.js:3
+#: build/index.js:6
+msgid "Apply"
+msgstr ""
+
+#: build/frontend-data-table.js:2
+#: build/index.js:3
+msgid "Minimum value"
+msgstr ""
+
+#: build/frontend-data-table.js:2
+#: build/index.js:3
+msgid "Maximum value"
+msgstr ""
+
+#: build/frontend-data-table.js:2
+#: build/index.js:3
+msgid "In stock"
+msgstr ""
+
+#: build/frontend-data-table.js:2
+#: build/index.js:3
+msgid "Out of stock"
+msgstr ""
+
+#: build/frontend-data-table.js:2
+#: build/index.js:3
+msgid "On backorder"
+msgstr ""
+
+#: build/frontend-data-table.js:2
+#: build/index.js:3
+msgid "On sale"
+msgstr ""
+
+#: build/frontend-data-table.js:2
+#: build/index.js:3
+msgid "Not on sale"
+msgstr ""
+
+#: build/frontend-data-table.js:2
+#: build/index.js:3
+msgid "Featured"
+msgstr ""
+
+#: build/frontend-data-table.js:2
+#: build/index.js:3
+msgid "Not featured"
+msgstr ""
+
+#: build/frontend-data-table.js:2
+#: build/index.js:3
+msgid "Simple"
+msgstr ""
+
+#: build/frontend-data-table.js:2
+#: build/index.js:3
+msgid "Variable"
+msgstr ""
+
+#: build/frontend-data-table.js:2
+#: build/index.js:3
+msgid "Grouped"
+msgstr ""
+
+#: build/frontend-data-table.js:2
+#: build/index.js:3
+msgid "External"
+msgstr ""
+
+#: build/frontend-data-table.js:2
+#: build/index.js:3
+msgid "Subscription"
+msgstr ""
+
+#: build/frontend-data-table.js:2
+#: build/index.js:3
+msgid "Not allowed"
+msgstr ""
+
+#: build/frontend-data-table.js:2
+#: build/index.js:3
+msgid "Allowed (notify)"
+msgstr ""
+
+#: build/frontend-data-table.js:2
+#: build/index.js:3
+msgid "Allowed"
+msgstr ""
+
+#: build/frontend-data-table.js:2
+#: build/index.js:3
+msgid "Taxable"
+msgstr ""
+
+#: build/frontend-data-table.js:2
+#: build/index.js:3
+msgid "Shipping only"
+msgstr ""
+
+#: build/frontend-data-table.js:2
+#: build/index.js:3
+#: build/index.js:6
+msgid "None"
+msgstr ""
+
+#: build/frontend-data-table.js:2
+#: build/frontend-data-table.js:4
+#: build/index.js:3
+#: build/index.js:5
+#: build/index.js:6
+msgid "Filters:"
+msgstr ""
+
+#: build/frontend-data-table.js:2
+#: build/frontend-data-table.js:4
+#: build/index.js:3
+#: build/index.js:5
+#: build/index.js:6
+msgid "Clear all"
+msgstr ""
+
+#: build/frontend-data-table.js:2
+#: build/index.js:3
+msgid "1 selected (all)"
+msgstr ""
+
+#: build/frontend-data-table.js:2
+#: build/index.js:3
+msgid "selected (all)"
+msgstr ""
+
+#: build/frontend-data-table.js:2
+#: build/index.js:3
+msgid "1 selected"
+msgstr ""
+
+#: build/frontend-data-table.js:2
+#: build/index.js:3
+msgid "selected"
+msgstr ""
+
+#: build/frontend-data-table.js:2
+#: build/frontend-data-table.js:4
+#: build/index.js:3
+#: build/index.js:5
+msgid "Clear filter"
+msgstr ""
+
+#: build/frontend-data-table.js:2
+#: build/frontend-data-table.js:4
+#: build/index.js:3
+#: build/index.js:5
+msgid "Click to remove this filter"
+msgstr ""
+
+#: build/frontend-data-table.js:2
+#: build/index.js:2
+#: build/index.js:3
+msgid "All"
+msgstr ""
+
+#: build/frontend-data-table.js:2
+#: build/index.js:3
+msgid "No values"
+msgstr ""
+
+#: build/frontend-data-table.js:2
+#: build/index.js:3
+msgid "Min"
+msgstr ""
+
+#: build/frontend-data-table.js:2
+#: build/index.js:3
+msgid "Max"
+msgstr ""
+
+#. translators: %s: column label (e.g. "Date").
+#: build/frontend-data-table.js:3
+#: build/index.js:4
+#, js-format
+msgid "%s — From"
+msgstr ""
+
+#. translators: %s: column label (e.g. "Date").
+#: build/frontend-data-table.js:4
+#: build/index.js:5
+#, js-format
+msgid "%s — To"
+msgstr ""
+
+#: build/frontend-data-table.js:4
+#: build/index.js:5
+msgid "Filter…"
+msgstr ""
+
+#: build/frontend-data-table.js:4
+#: build/index.js:5
+msgid "Applying "
+msgstr ""
+
+#: build/frontend-data-table.js:4
+#: build/index.js:5
+msgid "Applying template…"
+msgstr ""
+
+#: build/frontend-data-table.js:4
+#: build/index.js:5
+msgid "Loading data from source — this only takes a moment."
+msgstr ""
+
+#: build/frontend-data-table.js:4
+#: build/index.js:5
+msgid "Loading CSV data…"
+msgstr ""
+
+#: build/frontend-data-table.js:4
+#: build/index.js:5
+msgid "Loading spreadsheet…"
+msgstr ""
+
+#: build/frontend-data-table.js:4
+#: build/index.js:5
+msgid "Loading Google Sheet…"
+msgstr ""
+
+#: build/frontend-data-table.js:4
+#: build/index.js:5
+msgid "Loading from GitHub…"
+msgstr ""
+
+#: build/frontend-data-table.js:4
+#: build/index.js:5
+msgid "Loading JSON data…"
+msgstr ""
+
+#: build/frontend-data-table.js:4
+#: build/index.js:5
+msgid "Loading from API…"
+msgstr ""
+
+#: build/frontend-data-table.js:4
+#: build/index.js:5
+msgid "Loading posts…"
+msgstr ""
+
+#: build/frontend-data-table.js:4
+#: build/index.js:5
+msgid "Loading products…"
+msgstr ""
+
+#: build/frontend-data-table.js:4
+#: build/index.js:5
+msgid "No data available right now. Please check back later."
+msgstr ""
+
+#: build/frontend-data-table.js:4
+#: build/index.js:5
+msgid "No data found."
+msgstr ""
+
+#: build/frontend-data-table.js:4
+#: build/index.js:5
+#: build/index.js:6
+msgid "No data available."
+msgstr ""
+
+#: build/frontend-data-table.js:4
+#: build/index.js:5
+msgid "Search"
+msgstr ""
+
+#: build/frontend-data-table.js:4
+#: build/index.js:5
+#: build/index.js:6
+msgid "No results match your filters"
+msgstr ""
+
+#: build/frontend-data-table.js:4
+#: build/index.js:5
+msgid "Try adjusting or clearing one or more filters to widen the results."
+msgstr ""
+
+#: build/frontend-data-table.js:4
+#: build/index.js:5
+#: build/index.js:6
+msgid "Clear all filters"
+msgstr ""
+
+#: build/frontend-data-table.js:4
+#: build/index.js:5
+#: build/index.js:6
+msgid "Filters"
+msgstr ""
+
+#: build/index.js:1
+msgid "Help"
+msgstr ""
+
+#: build/index.js:1
+#: build/index.js:2
+msgid "Reset"
+msgstr ""
+
+#: build/index.js:1
+#: build/index.js:2
+#: build/index.js:5
+#: build/index.js:6
+msgid "Top"
+msgstr ""
+
+#: build/index.js:1
+#: build/index.js:5
+#: build/index.js:6
+msgid "Right"
+msgstr ""
+
+#: build/index.js:1
+#: build/index.js:2
+#: build/index.js:5
+#: build/index.js:6
+msgid "Bottom"
+msgstr ""
+
+#: build/index.js:1
+#: build/index.js:5
+#: build/index.js:6
+msgid "Left"
+msgstr ""
+
+#: build/index.js:1
+msgid "Unlinked"
+msgstr ""
+
+#: build/index.js:1
+msgid "Linked"
+msgstr ""
+
+#: build/index.js:1
+#: build/index.js:6
+msgid "Horizontal"
+msgstr ""
+
+#: build/index.js:1
+#: build/index.js:6
+msgid "Vertical"
+msgstr ""
+
+#: build/index.js:1
+msgid "Select or Upload Media"
+msgstr ""
+
+#: build/index.js:1
+msgid "Set image"
+msgstr ""
+
+#: build/index.js:1
+msgid "Remove image"
+msgstr ""
+
+#: build/index.js:1
+msgid "Overlay"
+msgstr ""
+
+#: build/index.js:1
+#: build/index.js:6
+msgid "Classic"
+msgstr ""
+
+#: build/index.js:1
+msgid "Gradient"
+msgstr ""
+
+#: build/index.js:1
+msgid "Background Gradient"
+msgstr ""
+
+#: build/index.js:1
+msgid "Background Color"
+msgstr ""
+
+#: build/index.js:1
+#: build/index.js:6
+msgid "Font Family"
+msgstr ""
+
+#: build/index.js:1
+msgid "Font Weight"
+msgstr ""
+
+#: build/index.js:1
+msgid "Text Decoration"
+msgstr ""
+
+#: build/index.js:1
+msgid "Search icon"
+msgstr ""
+
+#: build/index.js:1
+msgid "Insert from URL"
+msgstr ""
+
+#: build/index.js:1
+msgid "Set Image"
+msgstr ""
+
+#: build/index.js:1
+msgid "Remove Image"
+msgstr ""
+
+#: build/index.js:1
+msgid "Resolution"
+msgstr ""
+
+#: build/index.js:1
+msgid "Unlink Pros & Cons"
+msgstr ""
+
+#: build/index.js:1
+msgid "Link Pros & Cons"
+msgstr ""
+
+#: build/index.js:1
+#: build/index.js:2
+msgid "Select Icon"
+msgstr ""
+
+#: build/index.js:1
+msgid "Icon Color"
+msgstr ""
+
+#: build/index.js:1
+msgid "Badge Color"
+msgstr ""
+
+#: build/index.js:1
+msgid "Badge Background"
+msgstr ""
+
+#: build/index.js:1
+msgid "Set as Default"
+msgstr ""
+
+#: build/index.js:1
+msgid "Text Opacity"
+msgstr ""
+
+#: build/index.js:1
+#: build/index.js:2
+msgid "Duplicate"
+msgstr ""
+
+#: build/index.js:1
+#: build/index.js:2
+msgid "Delete"
+msgstr ""
+
+#: build/index.js:1
+msgid "Add New"
+msgstr ""
+
+#: build/index.js:1
+msgid "Media & Text"
+msgstr ""
+
+#: build/index.js:1
+msgid "Adv. List"
+msgstr ""
+
+#: build/index.js:1
+msgid "Adv. Button"
+msgstr ""
+
+#: build/index.js:1
+msgid "Delete Text"
+msgstr ""
+
+#: build/index.js:1
+msgid "Delete Image"
+msgstr ""
+
+#: build/index.js:1
+msgid "Delete Button"
+msgstr ""
+
+#: build/index.js:1
+msgid "Delete List"
+msgstr ""
+
+#: build/index.js:1
+msgid "Delete Icon"
+msgstr ""
+
+#: build/index.js:1
+msgid "Delete Shortcode"
+msgstr ""
+
+#: build/index.js:1
+msgid "You're trying to access a Pro feature. Upgrade now to unlock advanced customization, powerful design options, and exclusive pro elements."
+msgstr ""
+
+#: build/index.js:1
+#: build/index.js:6
+msgid "Header"
+msgstr ""
+
+#: build/index.js:1
+msgid "Body"
+msgstr ""
+
+#: build/index.js:1
+#: build/index.js:6
+msgid "Footer"
+msgstr ""
+
+#: build/index.js:1
+#: build/index.js:2
+msgid "Add text"
+msgstr ""
+
+#: build/index.js:1
+msgid "Upload"
+msgstr ""
+
+#: build/index.js:1
+msgid "List item"
+msgstr ""
+
+#: build/index.js:1
+#: build/index.js:2
+msgid "Paste Element"
+msgstr ""
+
+#: build/index.js:1
+msgid "Duplicate Row"
+msgstr ""
+
+#: build/index.js:1
+msgid "Move Row Up"
+msgstr ""
+
+#: build/index.js:1
+msgid "Move Row Down"
+msgstr ""
+
+#: build/index.js:1
+msgid "Paste Row Above"
+msgstr ""
+
+#: build/index.js:1
+msgid "Paste row Below"
+msgstr ""
+
+#: build/index.js:1
+msgid "Copy Row"
+msgstr ""
+
+#: build/index.js:1
+msgid "Cut Row"
+msgstr ""
+
+#: build/index.js:1
+msgid "Delete Row"
+msgstr ""
+
+#: build/index.js:1
+#: build/index.js:2
+msgid "Duplicate Column"
+msgstr ""
+
+#: build/index.js:1
+msgid "Move Column Left"
+msgstr ""
+
+#: build/index.js:1
+msgid "Move Column Right"
+msgstr ""
+
+#: build/index.js:1
+msgid "Paste Column Left"
+msgstr ""
+
+#: build/index.js:1
+msgid "Paste Column Right"
+msgstr ""
+
+#: build/index.js:1
+msgid "Copy Column"
+msgstr ""
+
+#: build/index.js:1
+msgid "Cut Column"
+msgstr ""
+
+#: build/index.js:1
+#: build/index.js:2
+msgid "Delete Column"
+msgstr ""
+
+#: build/index.js:1
+#: build/index.js:2
+msgid "Duplicate Element"
+msgstr ""
+
+#: build/index.js:1
+#: build/index.js:2
+msgid "Move Element Above"
+msgstr ""
+
+#: build/index.js:1
+#: build/index.js:2
+msgid "Move Element Below"
+msgstr ""
+
+#: build/index.js:1
+#: build/index.js:2
+msgid "Copy Element"
+msgstr ""
+
+#: build/index.js:1
+#: build/index.js:2
+msgid "Cut Element"
+msgstr ""
+
+#: build/index.js:1
+#: build/index.js:2
+msgid "Delete Element"
+msgstr ""
+
+#: build/index.js:1
+msgid "Delete All Elements"
+msgstr ""
+
+#: build/index.js:1
+msgid "Convert to Header Section"
+msgstr ""
+
+#: build/index.js:1
+msgid "Add to Body Section"
+msgstr ""
+
+#: build/index.js:1
+msgid "Convert to Footer Section"
+msgstr ""
+
+#: build/index.js:1
+msgid "Number"
+msgstr ""
+
+#: build/index.js:1
+msgid "Yes / no"
+msgstr ""
+
+#: build/index.js:1
+msgid "Email"
+msgstr ""
+
+#: build/index.js:1
+msgid "Link"
+msgstr ""
+
+#: build/index.js:1
+msgid "Date"
+msgstr ""
+
+#: build/index.js:1
+msgid "Date & time"
+msgstr ""
+
+#: build/index.js:1
+msgid "Time"
+msgstr ""
+
+#: build/index.js:1
+msgid "Product"
+msgstr ""
+
+#: build/index.js:1
+#: build/index.js:2
+msgid "Price"
+msgstr ""
+
+#: build/index.js:1
+msgid "Stock"
+msgstr ""
+
+#: build/index.js:1
+msgid "Updated"
+msgstr ""
+
+#: build/index.js:1
+msgid "Column Settings in Pro"
+msgstr ""
+
+#: build/index.js:1
+msgid "Your columns in Pro"
+msgstr ""
+
+#: build/index.js:1
+msgid "example"
+msgstr ""
+
+#: build/index.js:1
+msgid "Connect a data source to see your own columns"
+msgstr ""
+
+#. translators: %d: number of columns not shown
+#: build/index.js:2
+#, js-format
+msgid "+ %d more column"
+msgid_plural "+ %d more columns"
+msgstr[0] ""
+msgstr[1] ""
+
+#: build/index.js:2
+msgid "Rename, reorder and retype every one"
+msgstr ""
+
+#: build/index.js:2
+msgid "Go beyond the basics with exclusive Pro features."
+msgstr ""
+
+#: build/index.js:2
+msgid "Content Tag"
+msgstr ""
+
+#: build/index.js:2
+msgid "Custom Size"
+msgstr ""
+
+#: build/index.js:2
+msgid "Alt Text"
+msgstr ""
+
+#: build/index.js:2
+msgid "Link URL"
+msgstr ""
+
+#: build/index.js:2
+msgid "Open in New Tab"
+msgstr ""
+
+#: build/index.js:2
+msgid "Add Nofollow to Link"
+msgstr ""
+
+#: build/index.js:2
+msgid "Preset Style"
+msgstr ""
+
+#: build/index.js:2
+msgid "Filled"
+msgstr ""
+
+#: build/index.js:2
+msgid "Outline"
+msgstr ""
+
+#: build/index.js:2
+msgid "Button Size"
+msgstr ""
+
+#: build/index.js:2
+msgid "Add URL"
+msgstr ""
+
+#: build/index.js:2
+msgid "Enable Auto Text Break"
+msgstr ""
+
+#: build/index.js:2
+msgid "List Style Type"
+msgstr ""
+
+#: build/index.js:2
+msgid "Style Type Position"
+msgstr ""
+
+#: build/index.js:2
+msgid "List Items"
+msgstr ""
+
+#: build/index.js:2
+msgid "Cell Borders Type"
+msgstr ""
+
+#: build/index.js:2
+msgid "Collapse"
+msgstr ""
+
+#: build/index.js:2
+msgid "Separate"
+msgstr ""
+
+#: build/index.js:2
+msgid "Equal Cells Width"
+msgstr ""
+
+#: build/index.js:2
+msgid "Convert First Row to Header"
+msgstr ""
+
+#: build/index.js:2
+msgid "Convert Last Row to Footer"
+msgstr ""
+
+#: build/index.js:2
+msgid "Hide Caption"
+msgstr ""
+
+#: build/index.js:2
+msgid "Table Styles"
+msgstr ""
+
+#: build/index.js:2
+#: build/index.js:6
+msgid "Default"
+msgstr ""
+
+#: build/index.js:2
+msgid "Stripes"
+msgstr ""
+
+#: build/index.js:2
+msgid "Scrollbar On Large Devices"
+msgstr ""
+
+#: build/index.js:2
+msgid "Works only when the table or its content exceeds the container width (overflow)."
+msgstr ""
+
+#: build/index.js:2
+msgid "Responsive Mode"
+msgstr ""
+
+#: build/index.js:2
+msgid "Use Top Row as Header"
+msgstr ""
+
+#: build/index.js:2
+msgid "Sticky"
+msgstr ""
+
+#: build/index.js:2
+msgid "Sticky Background Color"
+msgstr ""
+
+#: build/index.js:2
+msgid "Preserve Content on Merge"
+msgstr ""
+
+#: build/index.js:2
+msgid "Please select Cell to activate custom design"
+msgstr ""
+
+#: build/index.js:2
+msgid "Caption Position"
+msgstr ""
+
+#: build/index.js:2
+msgid "Global"
+msgstr ""
+
+#: build/index.js:2
+msgid "Custom"
+msgstr ""
+
+#: build/index.js:2
+#: build/index.js:6
+msgid "Color"
+msgstr ""
+
+#: build/index.js:2
+msgid "Link Color"
+msgstr ""
+
+#: build/index.js:2
+#: build/index.js:6
+msgid "Typography"
+msgstr ""
+
+#: build/index.js:2
+msgid "Border radius properties will work only when cell borders are set to seperated."
+msgstr ""
+
+#: build/index.js:2
+msgid "Inner position will be visible properly only when cell borders are set to separated and have enough spacing."
+msgstr ""
+
+#: build/index.js:2
+msgid "Spacing properties have dependencies with cell border types. Set cell borders to separated to see spacing effects."
+msgstr ""
+
+#: build/index.js:2
+msgid "Table Alignment"
+msgstr ""
+
+#: build/index.js:2
+msgid "Table alignment has dependencies with the sizing property. Set the table size smaller than the container to see alignment effects."
+msgstr ""
+
+#: build/index.js:2
+#: build/index.js:6
+msgid "Background"
+msgstr ""
+
+#: build/index.js:2
+#: build/index.js:6
+msgid "Border"
+msgstr ""
+
+#: build/index.js:2
+msgid "Box Shadow"
+msgstr ""
+
+#: build/index.js:2
+msgid "Sizing"
+msgstr ""
+
+#: build/index.js:2
+#: build/index.js:6
+msgid "Spacing"
+msgstr ""
+
+#: build/index.js:2
+#: build/index.js:6
+msgid "Alignment"
+msgstr ""
+
+#: build/index.js:2
+msgid "Set the width below 100% to see alignment effects."
+msgstr ""
+
+#: build/index.js:2
+msgid "Spacing properties may affect list icons unless the position is set to - inside."
+msgstr ""
+
+#: build/index.js:2
+msgid "Borders properties will work properly only when cell borders are set to seperated."
+msgstr ""
+
+#: build/index.js:2
+msgid "Shadow position properties have dependencies with cell border types. Outer position will be visible only when cell borders are set to separated."
+msgstr ""
+
+#: build/index.js:2
+msgid "Caption"
+msgstr ""
+
+#: build/index.js:2
+msgid "Are you sure?"
+msgstr ""
+
+#: build/index.js:2
+msgid "This will reset styles only."
+msgstr ""
+
+#: build/index.js:2
+msgid "Plus Extra: Cell"
+msgstr ""
+
+#: build/index.js:2
+msgid "Cell Tag"
+msgstr ""
+
+#: build/index.js:2
+msgid "Header cells"
+msgstr ""
+
+#: build/index.js:2
+msgid "Data cells"
+msgstr ""
+
+#: build/index.js:2
+msgid "Advanced"
+msgstr ""
+
+#: build/index.js:2
+msgid "Additional CSS Class(ES) of selected Element"
+msgstr ""
+
+#: build/index.js:2
+msgid "Separate multiple classes with spaces."
+msgstr ""
+
+#: build/index.js:2
+msgid "Additional CSS Class(ES) of selected Cell"
+msgstr ""
+
+#: build/index.js:2
+msgid "Additional CSS Class(ES) of Table"
+msgstr ""
+
+#: build/index.js:2
+msgid "Reset All Styles"
+msgstr ""
+
+#: build/index.js:2
+msgid "Hint: Hold the <code>Ctrl</code> key to select multiple cells and the <code>Shift</code> key to select the range."
+msgstr ""
+
+#: build/index.js:2
+msgid "Cell Border Types"
+msgstr ""
+
+#: build/index.js:2
+msgid "Merge Cells"
+msgstr ""
+
+#: build/index.js:2
+msgid "Unmerged Cells"
+msgstr ""
+
+#: build/index.js:2
+msgid "create-new"
+msgstr ""
+
+#: build/index.js:2
+msgid "Build From Scratch"
+msgstr ""
+
+#: build/index.js:2
+msgid "Import"
+msgstr ""
+
+#: build/index.js:2
+msgid "Go to Pro"
+msgstr ""
+
+#: build/index.js:2
+msgid "Preview"
+msgstr ""
+
+#: build/index.js:2
+msgid "Create a new table or import one of premade template to start building tables for this website."
+msgstr ""
+
+#: build/index.js:2
+msgid "Get Started"
+msgstr ""
+
+#: build/index.js:2
+#: build/index.js:6
+msgid "Table Settings"
+msgstr ""
+
+#: build/index.js:2
+#: build/index.js:6
+msgid "Title"
+msgstr ""
+
+#: build/index.js:2
+msgid "Media"
+msgstr ""
+
+#: build/index.js:2
+msgid "Add Title"
+msgstr ""
+
+#: build/index.js:2
+msgid "Add Subtitle"
+msgstr ""
+
+#: build/index.js:2
+msgid "Deselect"
+msgstr ""
+
+#: build/index.js:2
+msgid "Select Row"
+msgstr ""
+
+#: build/index.js:2
+msgid "Move Right"
+msgstr ""
+
+#: build/index.js:2
+msgid "Add Column"
+msgstr ""
+
+#: build/index.js:2
+msgid "Move Left"
+msgstr ""
+
+#: build/index.js:2
+msgid "Ribbon"
+msgstr ""
+
+#: build/index.js:2
+msgid "Show Subtitle"
+msgstr ""
+
+#: build/index.js:2
+msgid "Currency"
+msgstr ""
+
+#: build/index.js:2
+msgid "Currency Placement"
+msgstr ""
+
+#: build/index.js:2
+msgid "99"
+msgstr ""
+
+#: build/index.js:2
+msgid "Period"
+msgstr ""
+
+#: build/index.js:2
+msgid "Add NoFollow to Link"
+msgstr ""
+
+#: build/index.js:2
+msgid "Additional Info"
+msgstr ""
+
+#: build/index.js:2
+msgid "Select Preset"
+msgstr ""
+
+#: build/index.js:2
+msgid "Please select Column"
+msgstr ""
+
+#: build/index.js:2
+msgid "Text Color"
+msgstr ""
+
+#: build/index.js:2
+msgid "Ribbon Background"
+msgstr ""
+
+#: build/index.js:2
+msgid "Set Ribbon"
+msgstr ""
+
+#: build/index.js:2
+msgid "Ribbon Text"
+msgstr ""
+
+#: build/index.js:2
+msgid "Ribbon Position"
+msgstr ""
+
+#: build/index.js:2
+msgid "Title Style"
+msgstr ""
+
+#: build/index.js:2
+msgid "Subtitle Style"
+msgstr ""
+
+#: build/index.js:2
+msgid "Price Style"
+msgstr ""
+
+#: build/index.js:2
+msgid "Price Color"
+msgstr ""
+
+#: build/index.js:2
+msgid "Currency Color"
+msgstr ""
+
+#: build/index.js:2
+msgid "Currency Size"
+msgstr ""
+
+#: build/index.js:2
+msgid "Period Style"
+msgstr ""
+
+#: build/index.js:2
+msgid "Info Style"
+msgstr ""
+
+#: build/index.js:2
+msgid "Please select Cell"
+msgstr ""
+
+#: build/index.js:2
+msgid "Outer shadow will be visible properly only when have enough spacing."
+msgstr ""
+
+#: build/index.js:2
+msgid "Column Style"
+msgstr ""
+
+#: build/index.js:2
+msgid "Additional CSS Class(ES) of Pricing Table"
+msgstr ""
+
+#: build/index.js:2
+msgid "Move Above"
+msgstr ""
+
+#: build/index.js:2
+msgid "Move Below"
+msgstr ""
+
+#: build/index.js:2
+msgid "Add"
+msgstr ""
+
+#: build/index.js:2
+msgid "Enable Titles"
+msgstr ""
+
+#: build/index.js:2
+msgid "Enable Title Icons"
+msgstr ""
+
+#: build/index.js:2
+msgid "Pros Icon"
+msgstr ""
+
+#: build/index.js:2
+msgid "Cons Icon"
+msgstr ""
+
+#: build/index.js:2
+msgid "Add Item"
+msgstr ""
+
+#: build/index.js:2
+msgid "Hide Icons"
+msgstr ""
+
+#: build/index.js:2
+msgid "Pros List Icon"
+msgstr ""
+
+#: build/index.js:2
+msgid "Cons List Icon"
+msgstr ""
+
+#: build/index.js:2
+msgid "Pros List Items"
+msgstr ""
+
+#: build/index.js:2
+msgid "Enter a Pros item"
+msgstr ""
+
+#: build/index.js:2
+msgid "Cons List Items"
+msgstr ""
+
+#: build/index.js:2
+msgid "Enter a Cons item"
+msgstr ""
+
+#: build/index.js:2
+msgid "Schema Title"
+msgstr ""
+
+#: build/index.js:2
+msgid "Enter custom title..."
+msgstr ""
+
+#: build/index.js:2
+msgid "Layout Gap"
+msgstr ""
+
+#: build/index.js:2
+msgid "Padding"
+msgstr ""
+
+#: build/index.js:2
+msgid "Horizontal Align"
+msgstr ""
+
+#: build/index.js:2
+#: build/index.js:6
+msgid "Size"
+msgstr ""
+
+#: build/index.js:2
+msgid "Icon Gap"
+msgstr ""
+
+#: build/index.js:2
+msgid "Item Gap"
+msgstr ""
+
+#: build/index.js:2
+msgid "Title & Item Gap"
+msgstr ""
+
+#: build/index.js:2
+msgid "Additional CSS Class(ES)"
+msgstr ""
+
+#: build/index.js:5
+msgid "Copied!"
+msgstr ""
+
+#: build/index.js:5
+msgid "Copy to clipboard"
+msgstr ""
+
+#: build/index.js:5
+msgid "CSV URL or path"
+msgstr ""
+
+#: build/index.js:5
+msgid "Change CSV file"
+msgstr ""
+
+#: build/index.js:5
+msgid "Upload or choose CSV"
+msgstr ""
+
+#: build/index.js:5
+msgid "JSON URL"
+msgstr ""
+
+#: build/index.js:5
+msgid "This source type is available in RioVizual Pro. Pick a different source, or activate Pro."
+msgstr ""
+
+#: build/index.js:5
+msgid "Data source returned no rows. Your columns are preserved as a template — change your data source, or clear them if you're starting over."
+msgstr ""
+
+#: build/index.js:5
+msgid "Clear columns"
+msgstr ""
+
+#: build/index.js:5
+msgid "Sync and Rebuild are unavailable — both need rows to merge against."
+msgstr ""
+
+#: build/index.js:5
+msgid "Data mismatch detected. Visit Column Settings to resolve it or choose an action."
+msgstr ""
+
+#: build/index.js:5
+msgid "Sync Columns"
+msgstr ""
+
+#: build/index.js:5
+msgid "Rebuild Columns"
+msgstr ""
+
+#: build/index.js:5
+msgid "Merges new keys from your data into the existing columns. Existing customization is preserved."
+msgstr ""
+
+#: build/index.js:5
+msgid "Sync will drop 1 missing column — it had no customization, so nothing's lost."
+msgstr ""
+
+#: build/index.js:5
+msgid "Sync will drop "
+msgstr ""
+
+#: build/index.js:5
+msgid " missing columns — none had customization, so nothing's lost."
+msgstr ""
+
+#: build/index.js:5
+msgid "1 missing column had customization. Map it onto a renamed key from Column Settings, or it will be dropped."
+msgstr ""
+
+#: build/index.js:5
+msgid " missing columns had customization. Map them onto renamed keys from Column Settings, or they will be dropped."
+msgstr ""
+
+#: build/index.js:5
+msgid "1 other missing column has no customization and will be dropped."
+msgstr ""
+
+#: build/index.js:5
+msgid " other missing columns have no customization and will be dropped."
+msgstr ""
+
+#: build/index.js:5
+msgid "Rebuild columns to match your current data. All previous column settings will be reset."
+msgstr ""
+
+#: build/index.js:5
+msgid "Sync"
+msgstr ""
+
+#: build/index.js:5
+msgid "Rebuild"
+msgstr ""
+
+#: build/index.js:5
+msgid "Both"
+msgstr ""
+
+#: build/index.js:5
+#: build/index.js:6
+msgid "Center"
+msgstr ""
+
+#: build/index.js:5
+msgid "Space between"
+msgstr ""
+
+#: build/index.js:5
+msgid "Previous button label"
+msgstr ""
+
+#: build/index.js:5
+#: build/index.js:6
+msgid "Prev"
+msgstr ""
+
+#: build/index.js:5
+msgid "Next button label"
+msgstr ""
+
+#: build/index.js:5
+#: build/index.js:6
+msgid "Next"
+msgstr ""
+
+#: build/index.js:5
+msgid "Pagination mode"
+msgstr ""
+
+#: build/index.js:5
+msgid "Show prev / next"
+msgstr ""
+
+#: build/index.js:5
+msgid "Boundary count"
+msgstr ""
+
+#: build/index.js:5
+msgid "Pages always shown at the start and end (e.g. 1 … 10)."
+msgstr ""
+
+#: build/index.js:5
+msgid "Sibling count"
+msgstr ""
+
+#: build/index.js:5
+msgid "Page numbers shown on each side of the current page."
+msgstr ""
+
+#: build/index.js:5
+msgid "Show edge buttons"
+msgstr ""
+
+#: build/index.js:5
+msgid "Adds jump-to-first and jump-to-last buttons (« ») outside the page numbers."
+msgstr ""
+
+#: build/index.js:5
+msgid "First button label"
+msgstr ""
+
+#: build/index.js:5
+msgid "Last button label"
+msgstr ""
+
+#: build/index.js:5
+msgid "Initial visible rows"
+msgstr ""
+
+#: build/index.js:5
+msgid "Increment per scroll"
+msgstr ""
+
+#: build/index.js:5
+msgid "Increment per click"
+msgstr ""
+
+#: build/index.js:5
+msgid "Load-more button label"
+msgstr ""
+
+#: build/index.js:5
+msgid "End-of-list message"
+msgstr ""
+
+#: build/index.js:5
+msgid "Scroll threshold (px from bottom)"
+msgstr ""
+
+#: build/index.js:5
+msgid "500 (0 = unlimited)"
+msgstr ""
+
+#: build/index.js:5
+msgid "500"
+msgstr ""
+
+#: build/index.js:5
+msgid "Unlimited — pair with Virtualization on large datasets."
+msgstr ""
+
+#: build/index.js:5
+msgid "Renders the first N rows. Sort / filter / search still see all data. 0 = unlimited."
+msgstr ""
+
+#. translators: %s — Free max (e.g. 5,000).
+#: build/index.js:6
+#, js-format
+msgid "Renders the first N rows. Free max: %s."
+msgstr ""
+
+#: build/index.js:6
+msgid "Rows to display"
+msgstr ""
+
+#: build/index.js:6
+msgid "Rows per page"
+msgstr ""
+
+#: build/index.js:6
+msgid "Show rows-per-page selector"
+msgstr ""
+
+#: build/index.js:6
+msgid "Show \"Showing X–Y of Z\""
+msgstr ""
+
+#: build/index.js:6
+msgid "Position"
+msgstr ""
+
+#: build/index.js:6
+msgid "Reset to page 1 on filter / search / sort"
+msgstr ""
+
+#: build/index.js:6
+msgid "Persist current page in URL"
+msgstr ""
+
+#: build/index.js:6
+msgid "Only applies to paged modes (Numbered / Prev-Next). Load More and Infinite scroll have no discrete pages to persist."
+msgstr ""
+
+#: build/index.js:6
+msgid "Adds ?dt-page-{blockId}=N to the URL so deep links survive browser back/forward."
+msgstr ""
+
+#: build/index.js:6
+msgid "Show table header"
+msgstr ""
+
+#: build/index.js:6
+msgid "Off hides the column header row (THEAD). Useful for card-style post layouts where labels would distract from the content. Sorting / filter affordances that live in the header are still applied — they just have no visible header to click."
+msgstr ""
+
+#: build/index.js:6
+msgid "Enable global search"
+msgstr ""
+
+#: build/index.js:6
+msgid "Search label"
+msgstr ""
+
+#: build/index.js:6
+msgid "e.g. Search:"
+msgstr ""
+
+#: build/index.js:6
+msgid "Search placeholder"
+msgstr ""
+
+#: build/index.js:6
+msgid "Type to filter table rows…"
+msgstr ""
+
+#: build/index.js:6
+msgid "Enable column sorting"
+msgstr ""
+
+#: build/index.js:6
+msgid "Sticky header"
+msgstr ""
+
+#: build/index.js:6
+msgid "Enable sticky header only works when table max height is set."
+msgstr ""
+
+#: build/index.js:6
+msgid "Table max height (px)"
+msgstr ""
+
+#: build/index.js:6
+msgid "Loading state"
+msgstr ""
+
+#: build/index.js:6
+msgid "Skeleton rows (recommended)"
+msgstr ""
+
+#: build/index.js:6
+msgid "Spinner"
+msgstr ""
+
+#: build/index.js:6
+msgid "Focus"
+msgstr ""
+
+#: build/index.js:6
+msgid "Layout & Density"
+msgstr ""
+
+#: build/index.js:6
+msgid "Style preset"
+msgstr ""
+
+#: build/index.js:6
+msgid "Table layout"
+msgstr ""
+
+#: build/index.js:6
+msgid "Auto"
+msgstr ""
+
+#: build/index.js:6
+msgid "Fixed"
+msgstr ""
+
+#: build/index.js:6
+msgid "Uniform cell width"
+msgstr ""
+
+#: build/index.js:6
+msgid "Applies one width to every column at once. Per-column widths in the column popover still win — they're inline styles."
+msgstr ""
+
+#: build/index.js:6
+msgid "Density"
+msgstr ""
+
+#: build/index.js:6
+msgid "Compact"
+msgstr ""
+
+#: build/index.js:6
+msgid "Standard"
+msgstr ""
+
+#: build/index.js:6
+msgid "Comfortable"
+msgstr ""
+
+#: build/index.js:6
+msgid "Horizontal align"
+msgstr ""
+
+#: build/index.js:6
+msgid "Vertical align"
+msgstr ""
+
+#: build/index.js:6
+msgid "Middle"
+msgstr ""
+
+#: build/index.js:6
+msgid "Striped rows"
+msgstr ""
+
+#: build/index.js:6
+msgid "Highlight on hover"
+msgstr ""
+
+#: build/index.js:6
+msgid "Theme default"
+msgstr ""
+
+#: build/index.js:6
+msgid "Weight"
+msgstr ""
+
+#: build/index.js:6
+msgid "Light"
+msgstr ""
+
+#: build/index.js:6
+msgid "Regular"
+msgstr ""
+
+#: build/index.js:6
+msgid "Medium"
+msgstr ""
+
+#: build/index.js:6
+msgid "Semi-bold"
+msgstr ""
+
+#: build/index.js:6
+msgid "Bold"
+msgstr ""
+
+#: build/index.js:6
+msgid "Extra-bold"
+msgstr ""
+
+#: build/index.js:6
+msgid "Line Height"
+msgstr ""
+
+#: build/index.js:6
+msgid "Decoration"
+msgstr ""
+
+#: build/index.js:6
+msgid "Italic"
+msgstr ""
+
+#: build/index.js:6
+msgid "Underline"
+msgstr ""
+
+#: build/index.js:6
+msgid "Strikethrough"
+msgstr ""
+
+#: build/index.js:6
+msgid "Cell text wrapping"
+msgstr ""
+
+#: build/index.js:6
+msgid "Wrap (multiple lines)"
+msgstr ""
+
+#: build/index.js:6
+msgid "No wrap (single line)"
+msgstr ""
+
+#: build/index.js:6
+msgid "No wrap with ellipsis (truncate)"
+msgstr ""
+
+#: build/index.js:6
+msgid "Show full text on hover"
+msgstr ""
+
+#: build/index.js:6
+msgid "When a cell truncates, hovering shows the full text in a native browser tooltip. Applies to every column in the table."
+msgstr ""
+
+#: build/index.js:6
+msgid "Text color"
+msgstr ""
+
+#: build/index.js:6
+msgid "Font size"
+msgstr ""
+
+#: build/index.js:6
+msgid "Font weight"
+msgstr ""
+
+#: build/index.js:6
+msgid "100 — Thin"
+msgstr ""
+
+#: build/index.js:6
+msgid "200 — Extra Light"
+msgstr ""
+
+#: build/index.js:6
+msgid "300 — Light"
+msgstr ""
+
+#: build/index.js:6
+msgid "400 — Regular"
+msgstr ""
+
+#: build/index.js:6
+msgid "500 — Medium"
+msgstr ""
+
+#: build/index.js:6
+msgid "600 — Semi Bold"
+msgstr ""
+
+#: build/index.js:6
+msgid "700 — Bold"
+msgstr ""
+
+#: build/index.js:6
+msgid "800 — Extra Bold"
+msgstr ""
+
+#: build/index.js:6
+msgid "900 — Black"
+msgstr ""
+
+#: build/index.js:6
+msgid "Text transform"
+msgstr ""
+
+#: build/index.js:6
+msgid "Default (none)"
+msgstr ""
+
+#: build/index.js:6
+msgid "UPPERCASE"
+msgstr ""
+
+#: build/index.js:6
+msgid "lowercase"
+msgstr ""
+
+#: build/index.js:6
+msgid "Capitalize"
+msgstr ""
+
+#: build/index.js:6
+msgid "Hover background"
+msgstr ""
+
+#: build/index.js:6
+msgid "Padding Y"
+msgstr ""
+
+#: build/index.js:6
+msgid "Sort indicator color"
+msgstr ""
+
+#: build/index.js:6
+msgid "Rows"
+msgstr ""
+
+#: build/index.js:6
+msgid "Row background"
+msgstr ""
+
+#: build/index.js:6
+msgid "Alt row background"
+msgstr ""
+
+#: build/index.js:6
+msgid "Row text color"
+msgstr ""
+
+#: build/index.js:6
+msgid "Row hover background"
+msgstr ""
+
+#: build/index.js:6
+msgid "Selected row background"
+msgstr ""
+
+#: build/index.js:6
+msgid "Row separator style"
+msgstr ""
+
+#: build/index.js:6
+msgid "Auto (matches borders)"
+msgstr ""
+
+#: build/index.js:6
+msgid "Solid"
+msgstr ""
+
+#: build/index.js:6
+msgid "Dashed"
+msgstr ""
+
+#: build/index.js:6
+msgid "Dotted"
+msgstr ""
+
+#: build/index.js:6
+msgid "Group Row"
+msgstr ""
+
+#: build/index.js:6
+msgid "Padding Y (px)"
+msgstr ""
+
+#: build/index.js:6
+msgid "Padding X (px)"
+msgstr ""
+
+#: build/index.js:6
+msgid "Regular (400)"
+msgstr ""
+
+#: build/index.js:6
+msgid "Medium (500)"
+msgstr ""
+
+#: build/index.js:6
+msgid "Semi-bold (600)"
+msgstr ""
+
+#: build/index.js:6
+msgid "Bold (700)"
+msgstr ""
+
+#: build/index.js:6
+msgid "Font size (px)"
+msgstr ""
+
+#: build/index.js:6
+msgid "Bottom border width (px)"
+msgstr ""
+
+#: build/index.js:6
+msgid "Bottom border style"
+msgstr ""
+
+#: build/index.js:6
+msgid "Double"
+msgstr ""
+
+#: build/index.js:6
+msgid "Bottom border color"
+msgstr ""
+
+#: build/index.js:6
+msgid "Count chip background"
+msgstr ""
+
+#: build/index.js:6
+msgid "Count chip text"
+msgstr ""
+
+#: build/index.js:6
+msgid "Borders"
+msgstr ""
+
+#: build/index.js:6
+msgid "Outer border"
+msgstr ""
+
+#: build/index.js:6
+msgid "On"
+msgstr ""
+
+#: build/index.js:6
+msgid "Off"
+msgstr ""
+
+#: build/index.js:6
+msgid "Inner cell grid"
+msgstr ""
+
+#: build/index.js:6
+msgid "Horizontal only"
+msgstr ""
+
+#: build/index.js:6
+msgid "Vertical only"
+msgstr ""
+
+#: build/index.js:6
+msgid "Full grid"
+msgstr ""
+
+#: build/index.js:6
+msgid "Width"
+msgstr ""
+
+#: build/index.js:6
+msgid "Radius"
+msgstr ""
+
+#: build/index.js:6
+msgid "Border color"
+msgstr ""
+
+#: build/index.js:6
+msgid "Border style"
+msgstr ""
+
+#: build/index.js:6
+msgid "Separator width"
+msgstr ""
+
+#: build/index.js:6
+msgid "Separator color"
+msgstr ""
+
+#: build/index.js:6
+msgid "Toolbar"
+msgstr ""
+
+#: build/index.js:6
+msgid "Search placement"
+msgstr ""
+
+#: build/index.js:6
+msgid "Left (default)"
+msgstr ""
+
+#: build/index.js:6
+msgid "Show icon inside input"
+msgstr ""
+
+#: build/index.js:6
+msgid "Width (Desktop)"
+msgstr ""
+
+#: build/index.js:6
+msgid "Width (Mobile)"
+msgstr ""
+
+#: build/index.js:6
+msgid "Search input"
+msgstr ""
+
+#: build/index.js:6
+msgid "Placeholder text"
+msgstr ""
+
+#: build/index.js:6
+msgid "Border color when the search input is focused (clicked into / typing)."
+msgstr ""
+
+#: build/index.js:6
+msgid "Border width"
+msgstr ""
+
+#: build/index.js:6
+msgid "Focus ring"
+msgstr ""
+
+#: build/index.js:6
+msgid "Soft outer glow on focus — accessibility cue. Leave blank to disable. Default ring width is 3px."
+msgstr ""
+
+#: build/index.js:6
+msgid "Label"
+msgstr ""
+
+#: build/index.js:6
+msgid "Filter chips"
+msgstr ""
+
+#: build/index.js:6
+msgid "Export bar style"
+msgstr ""
+
+#: build/index.js:6
+msgid "Layout"
+msgstr ""
+
+#: build/index.js:6
+msgid "Inline (default)"
+msgstr ""
+
+#: build/index.js:6
+msgid "Grouped — unified card"
+msgstr ""
+
+#: build/index.js:6
+msgid "Compact — icons only"
+msgstr ""
+
+#: build/index.js:6
+msgid "Pill — rounded buttons"
+msgstr ""
+
+#: build/index.js:6
+msgid "Always on (Compact mode)"
+msgstr ""
+
+#: build/index.js:6
+msgid "Show icons on buttons"
+msgstr ""
+
+#: build/index.js:6
+msgid "Spacing between buttons"
+msgstr ""
+
+#: build/index.js:6
+msgid "Download buttons"
+msgstr ""
+
+#: build/index.js:6
+msgid "Padding — Y"
+msgstr ""
+
+#: build/index.js:6
+msgid "Padding — X"
+msgstr ""
+
+#: build/index.js:6
+msgid "Hover text"
+msgstr ""
+
+#: build/index.js:6
+msgid "Hover border"
+msgstr ""
+
+#: build/index.js:6
+msgid "Gap below toolbar"
+msgstr ""
+
+#: build/index.js:6
+msgid "Bar"
+msgstr ""
+
+#: build/index.js:6
+msgid "Gap between fields"
+msgstr ""
+
+#: build/index.js:6
+msgid "Border radius"
+msgstr ""
+
+#: build/index.js:6
+msgid "Field labels"
+msgstr ""
+
+#: build/index.js:6
+msgid "Inputs"
+msgstr ""
+
+#: build/index.js:6
+msgid "Active state color"
+msgstr ""
+
+#: build/index.js:6
+msgid "Soft outer glow on focus. Leave blank to disable. Default ring width is 3px."
+msgstr ""
+
+#: build/index.js:6
+msgid "Multi-checkbox"
+msgstr ""
+
+#: build/index.js:6
+msgid "Check mark color"
+msgstr ""
+
+#: build/index.js:6
+msgid "Range slider"
+msgstr ""
+
+#: build/index.js:6
+msgid "Track color"
+msgstr ""
+
+#: build/index.js:6
+msgid "Fill color"
+msgstr ""
+
+#: build/index.js:6
+msgid "Thumb color"
+msgstr ""
+
+#: build/index.js:6
+msgid "Gap below filter bar"
+msgstr ""
+
+#: build/index.js:6
+msgid "Column filters"
+msgstr ""
+
+#: build/index.js:6
+msgid "Filter row"
+msgstr ""
+
+#: build/index.js:6
+msgid "Input"
+msgstr ""
+
+#: build/index.js:6
+msgid "Pagination"
+msgstr ""
+
+#: build/index.js:6
+msgid "Button background"
+msgstr ""
+
+#: build/index.js:6
+msgid "Button text"
+msgstr ""
+
+#: build/index.js:6
+msgid "Button border"
+msgstr ""
+
+#: build/index.js:6
+msgid "Gap between buttons"
+msgstr ""
+
+#: build/index.js:6
+msgid "Active page background"
+msgstr ""
+
+#: build/index.js:6
+msgid "Active page text"
+msgstr ""
+
+#: build/index.js:6
+msgid "Active page border"
+msgstr ""
+
+#: build/index.js:6
+msgid "Gap below pagination (top position)"
+msgstr ""
+
+#: build/index.js:6
+msgid "Vertical space between top-pagination and the table when \"Pagination position\" is set to Top or Both."
+msgstr ""
+
+#: build/index.js:6
+msgid "Gap above pagination (bottom position)"
+msgstr ""
+
+#: build/index.js:6
+msgid "Vertical space between the table and bottom-pagination."
+msgstr ""
+
+#: build/index.js:6
+msgid "Row expand drawer"
+msgstr ""
+
+#: build/index.js:6
+msgid "Toggle icon size"
+msgstr ""
+
+#: build/index.js:6
+msgid "Toggle color"
+msgstr ""
+
+#: build/index.js:6
+msgid "Toggle hover background"
+msgstr ""
+
+#: build/index.js:6
+msgid "Drawer background"
+msgstr ""
+
+#: build/index.js:6
+msgid "Drawer padding"
+msgstr ""
+
+#: build/index.js:6
+msgid "Label color"
+msgstr ""
+
+#: build/index.js:6
+msgid "Label size"
+msgstr ""
+
+#: build/index.js:6
+msgid "Label weight"
+msgstr ""
+
+#: build/index.js:6
+msgid "Value color"
+msgstr ""
+
+#: build/index.js:6
+msgid "Value size"
+msgstr ""
+
+#: build/index.js:6
+msgid "Responsive"
+msgstr ""
+
+#: build/index.js:6
+msgid "Mobile mode"
+msgstr ""
+
+#: build/index.js:6
+msgid "Output visible in the frontend only."
+msgstr ""
+
+#: build/index.js:6
+msgid "Breakpoint"
+msgstr ""
+
+#: build/index.js:6
+msgid "Label text color"
+msgstr ""
+
+#: build/index.js:6
+msgid "Value text color"
+msgstr ""
+
+#: build/index.js:6
+msgid "Table border width"
+msgstr ""
+
+#: build/index.js:6
+msgid "Card border width"
+msgstr ""
+
+#: build/index.js:6
+msgid "Card border color"
+msgstr ""
+
+#: build/index.js:6
+msgid "Card border radius"
+msgstr ""
+
+#: build/index.js:6
+msgid "Card spacing"
+msgstr ""
+
+#: build/index.js:6
+msgid "Card margin"
+msgstr ""
+
+#: build/index.js:6
+msgid "Item alignment"
+msgstr ""
+
+#: build/index.js:6
+msgid "Cell spacing"
+msgstr ""
+
+#: build/index.js:6
+msgid "Horizontal scroll"
+msgstr ""
+
+#: build/index.js:6
+msgid "Table stays put, scrolls L↔R"
+msgstr ""
+
+#: build/index.js:6
+msgid "Stacked cards"
+msgstr ""
+
+#: build/index.js:6
+msgid "Each row → labelled card"
+msgstr ""
+
+#: build/index.js:6
+msgid "Compact list"
+msgstr ""
+
+#: build/index.js:6
+msgid "Label : value rows, no chrome"
+msgstr ""
+
+#: build/index.js:6
+msgid "Vertical stack"
+msgstr ""
+
+#: build/index.js:6
+msgid "Values only, top-to-bottom"
+msgstr ""
+
+#: build/index.js:6
+msgid "Modern"
+msgstr ""
+
+#: build/index.js:6
+msgid "Applying this preset will overwrites your current style settings."
+msgstr ""
+
+#: build/index.js:6
+msgid "Column-level filters"
+msgstr ""
+
+#: build/index.js:6
+msgid "Switched to column-level filters. Visitor filter bar turned off; per-column settings preserved."
+msgstr ""
+
+#: build/index.js:6
+msgid "Inactive — Visitor filter bar is on. Enabling this will switch the active filter UI."
+msgstr ""
+
+#: build/index.js:6
+msgid "Show visitor filter bar"
+msgstr ""
+
+#: build/index.js:6
+msgid "Switched to Visitor filter bar. Column-level filters turned off; per-column settings preserved."
+msgstr ""
+
+#: build/index.js:6
+msgid "Inactive — Column-level filters is on. Enabling this will switch the active filter UI."
+msgstr ""
+
+#: build/index.js:6
+msgid "Hide filter labels"
+msgstr ""
+
+#: build/index.js:6
+msgid "Column visibility toggle"
+msgstr ""
+
+#: build/index.js:6
+msgid "Show row expand drawer"
+msgstr ""
+
+#: build/index.js:6
+msgid "Click the chevron to open a detail drawer beneath the row. You can customize the preview content for each column from Column Settings."
+msgstr ""
+
+#: build/index.js:6
+msgid "Server-side sorting"
+msgstr ""
+
+#: build/index.js:6
+msgid "Send sort requests to the data source. Useful for large datasets."
+msgstr ""
+
+#: build/index.js:6
+msgid "Row grouping"
+msgstr ""
+
+#: build/index.js:6
+msgid "Group by column"
+msgstr ""
+
+#: build/index.js:6
+msgid "Rows are grouped by this column with a collapsible header."
+msgstr ""
+
+#: build/index.js:6
+msgid "— Select a column —"
+msgstr ""
+
+#: build/index.js:6
+msgid "Load data first to populate the column list."
+msgstr ""
+
+#: build/index.js:6
+msgid "Row selection"
+msgstr ""
+
+#: build/index.js:6
+msgid "Adds a checkbox column. Selection count appears in the toolbar. When rows are selected, the export buttons emit only those rows."
+msgstr ""
+
+#: build/index.js:6
+msgid "Column resizing"
+msgstr ""
+
+#: build/index.js:6
+msgid "Works only with pinned columns — pin a column from Column Settings → Layout."
+msgstr ""
+
+#: build/index.js:6
+msgid "Show aggregate footer row"
+msgstr ""
+
+#: build/index.js:6
+msgid "Configure each column's aggregate (Sum / Avg / Min / Max / Count) from column settings → Advanced Tab."
+msgstr ""
+
+#: build/index.js:6
+msgid "Repeat headings in footer"
+msgstr ""
+
+#: build/index.js:6
+msgid "Virtualization"
+msgstr ""
+
+#: build/index.js:6
+msgid "Only renders rows that are currently visible in the scroll viewport, improving performance with large datasets by skipping off-screen rows. Requires Table Max Height to be set to enable a fixed scroll container for virtualization."
+msgstr ""
+
+#: build/index.js:6
+msgid "Set a Table max height above for virtualization to take effect."
+msgstr ""
+
+#: build/index.js:6
+msgid "Export to CSV"
+msgstr ""
+
+#: build/index.js:6
+msgid "Export to JSON"
+msgstr ""
+
+#: build/index.js:6
+msgid "Export to Excel"
+msgstr ""
+
+#: build/index.js:6
+msgid "Print"
+msgstr ""
+
+#: build/index.js:6
+msgid "Empty / Error"
+msgstr ""
+
+#: build/index.js:6
+msgid "Empty-state message"
+msgstr ""
+
+#: build/index.js:6
+msgid "Error-state message"
+msgstr ""
+
+#: build/index.js:6
+msgid "Use the underlying error."
+msgstr ""
+
+#: build/index.js:6
+msgid "Filtered (no matches)"
+msgstr ""
+
+#: build/index.js:6
+msgid "Clear-filters button"
+msgstr ""
+
+#: build/index.js:6
+msgid "Filter bar"
+msgstr ""
+
+#: build/index.js:6
+msgid "\"Filters:\" prefix label"
+msgstr ""
+
+#: build/index.js:6
+msgid "\"Clear all\" button text"
+msgstr ""
+
+#: build/index.js:6
+msgid "Data Source"
+msgstr ""
+
+#: build/index.js:6
+msgid "Source type"
+msgstr ""
+
+#: build/index.js:6
+msgid "Refresh data"
+msgstr ""
+
+#: build/index.js:6
+msgid "Refreshing might not show changes instantly for \"Publish to web\" URLs. Use \"Anyone with the link\" for instant updates."
+msgstr ""
+
+#: build/index.js:6
+msgid "Performance & Advanced"
+msgstr ""
+
+#: build/index.js:6
+msgid "Column Settings"
+msgstr ""
+
+#: build/index.js:6
+msgid "Export"
+msgstr ""
+
+#: build/index.js:6
+msgid "Messages"
+msgstr ""
+
+#: build/index.js:6
+msgid "Missing closing brace }"
+msgstr ""
+
+#: build/index.js:6
+msgid "Extra closing brace }"
+msgstr ""
+
+#: build/index.js:6
+msgid "Missing closing parenthesis )"
+msgstr ""
+
+#: build/index.js:6
+msgid "Extra closing parenthesis )"
+msgstr ""
+
+#: build/index.js:6
+msgid "+ selector"
+msgstr ""
+
+#: build/index.js:6
+msgid "+ block snippet"
+msgstr ""
+
+#: build/index.js:6
+msgid "− Hide selectors"
+msgstr ""
+
+#: build/index.js:6
+msgid "+ Show selectors"
+msgstr ""
+
+#: build/index.js:6
+msgid "Insert at caret"
+msgstr ""
+
+#: build/index.js:6
+msgid ""
+"/* Use selector to scope to this block */\n"
+"selector .rv-th {\n"
+"  background: #1aa3d9;\n"
+"  color: #fff;\n"
+"}"
+msgstr ""
+
+#: build/index.js:6
+msgid "Live preview — changes apply instantly."
+msgstr ""
+
+#: build/index.js:6
+msgid "Use the selector keyword to scope rules to this block. Do not include <style> tags."
+msgstr ""
+
+#: build/index.js:6
+msgid "Custom CSS"
+msgstr ""
+
+#: build/index.js:6
+msgid "Team Roster"
+msgstr ""
+
+#: build/index.js:6
+msgid "Sports team roster with 15 columns covering name, country, position, hometown, physical stats, and a calculated BMI. Classic styling with a slate header. Imports the bundled team-roster CSV automatically."
+msgstr ""
+
+#: build/index.js:6
+msgid "Load more"
+msgstr ""
+
+#: build/index.js:6
+msgid "You've reached the end"
+msgstr ""
+
+#: build/index.js:6
+msgid "ID"
+msgstr ""
+
+#: build/index.js:6
+msgid "Team"
+msgstr ""
+
+#: build/index.js:6
+msgid "Country"
+msgstr ""
+
+#: build/index.js:6
+msgid "NameF"
+msgstr ""
+
+#: build/index.js:6
+msgid "NameL"
+msgstr ""
+
+#: build/index.js:6
+msgid "Height"
+msgstr ""
+
+#: build/index.js:6
+msgid "DOB"
+msgstr ""
+
+#: build/index.js:6
+msgid "Hometown"
+msgstr ""
+
+#: build/index.js:6
+msgid "Prov"
+msgstr ""
+
+#: build/index.js:6
+msgid "Pos"
+msgstr ""
+
+#: build/index.js:6
+msgid "Age"
+msgstr ""
+
+#: build/index.js:6
+msgid "HeightFt"
+msgstr ""
+
+#: build/index.js:6
+msgid "HtIn"
+msgstr ""
+
+#: build/index.js:6
+msgid "BMI"
+msgstr ""
+
+#: build/index.js:6
+#: build/index.js:7
+msgid "Upgrade to apply this template"
+msgstr ""
+
+#: build/index.js:6
+msgid "Pro template"
+msgstr ""
+
+#: build/index.js:6
+msgid "Uses these Pro features"
+msgstr ""
+
+#: build/index.js:6
+msgid "Upgrade to apply"
+msgstr ""
+
+#: build/index.js:6
+msgid "Browse other templates"
+msgstr ""
+
+#: build/index.js:6
+msgid "Replace current design?"
+msgstr ""
+
+#: build/index.js:6
+msgid "Applying this template will replace your current columns, styles and settings. Your data source (products, posts, file) won't change."
+msgstr ""
+
+#: build/index.js:6
+msgid "Replace and apply"
+msgstr ""
+
+#: build/index.js:6
+msgid "Heads up — this template needs a few extras"
+msgstr ""
+
+#. translators: %s: template name.
+#: build/index.js:7
+#, js-format
+msgid "\"%s\" looks best when these are in place. You can apply it anyway and wire them up later — the layout still installs cleanly, the matching parts will just look incomplete until you do."
+msgstr ""
+
+#: build/index.js:7
+msgid "Plugins / features"
+msgstr ""
+
+#: build/index.js:7
+msgid "Fields not in your data"
+msgstr ""
+
+#: build/index.js:7
+msgid "Columns reading these will start empty. Repoint them via Column Settings → Basic once you have the data in place."
+msgstr ""
+
+#: build/index.js:7
+msgid "Apply anyway"
+msgstr ""
+
+#: build/index.js:7
+msgid "Build from Scratch"
+msgstr ""
+
+#: build/index.js:7
+msgid "Start with a clean slate. Perfect for custom projects where you need full control over every configuration."
+msgstr ""
+
+#: build/index.js:7
+msgid "Start Fresh"
+msgstr ""
+
+#: build/index.js:7
+msgid "Get Pro"
+msgstr ""
+
+#: build/index.js:7
+msgid "Import table"
+msgstr ""
+
+#. translators: 1: template name, 2: comma-separated field keys.
+#: build/index.js:8
+#, js-format
+msgid "\"%1$s\" applied. These fields aren't in your data and the matching columns will start empty: %2$s. Open Column Settings → Basic to repoint them."
+msgstr ""
+
+#: build/index.js:8
+msgid "Choose a template"
+msgstr ""
+
+#: build/index.js:8
+msgid "Search templates…"
+msgstr ""
+
+#: build/index.js:8
+msgid "Pick a starter design — your data source stays untouched."
+msgstr ""
+
+#. translators: 1: free template count, 2: pro template count.
+#: build/index.js:9
+#, js-format
+msgid "%1$d free · %2$d in Pro — pick a starter design or upgrade to unlock the rest."
+msgstr ""
+
+#: build/index.js:9
+msgid "No templates match your search."
+msgstr ""
+
+#: build/index.js:9
+msgid "Clear search"
+msgstr ""
+
+#: build/index.js:9
+msgid "Free starters"
+msgstr ""
+
+#: build/index.js:9
+#, js-format
+msgid "%d template"
+msgid_plural "%d templates"
+msgstr[0] ""
+msgstr[1] ""
+
+#: build/index.js:9
+msgid "Pro templates"
+msgstr ""
+
+#: build/index.js:9
+msgid "Pro templates — upgrade to apply"
+msgstr ""
+
+#: build/index.js:9
+msgid "PRO"
+msgstr ""
+
+#: build/index.js:9
+msgid "Upgrade to RioVizual Pro"
+msgstr ""
+
+#: build/index.js:9
+msgid "Learn more →"
+msgstr ""
+
+#: build/index.js:9
+msgid "This block is available with RioVizual Pro. Activate Pro to enable it."
+msgstr ""
+
+#: build/index.js:9
+msgid "Render WordPress posts in a paginated, searchable table with all the same advanced features as the Data Table block — dynamic columns, filtering, sorting, custom transforms, and more."
+msgstr ""
+
+#: build/index.js:9
+msgid "WP_Query-powered post source (any post type)"
+msgstr ""
+
+#: build/index.js:9
+msgid "Built-in author / date / status / taxonomy columns"
+msgstr ""
+
+#: build/index.js:9
+msgid "Search, sorting, pagination & column filters"
+msgstr ""
+
+#: build/index.js:9
+msgid "Per-column rename, formatting & visual transforms"
+msgstr ""
+
+#: build/index.js:9
+msgid "Same Style + Advanced + Custom CSS controls as Data Table"
+msgstr ""
+
+#: build/index.js:9
+msgid "Render your WooCommerce catalog in a paginated, filterable table — perfect for spec sheets, product comparison pages, and quick-buy listings."
+msgstr ""
+
+#: build/index.js:9
+msgid "WooCommerce-powered product source"
+msgstr ""
+
+#: build/index.js:9
+msgid "Filter by category, status, attributes & stock"
+msgstr ""
+
+#: build/blocks/datatable/block.json
+msgctxt "block title"
+msgid "Data Table"
+msgstr ""
+
+#: build/blocks/datatable/block.json
+#: build/blocks/postTable/block.json
+#: build/blocks/pricingTable/block.json
+#: build/blocks/productTable/block.json
+#: build/blocks/prosAndCons/block.json
+#: build/blocks/tableBuilder/block.json
+msgctxt "block keyword"
+msgid "table"
+msgstr ""
+
+#: build/blocks/datatable/block.json
+#: build/blocks/tableBuilder/block.json
+msgctxt "block keyword"
+msgid "data"
+msgstr ""
+
+#: build/blocks/datatable/block.json
+msgctxt "block keyword"
+msgid "datatable"
+msgstr ""
+
+#: build/blocks/datatable/block.json
+msgctxt "block keyword"
+msgid "rows"
+msgstr ""
+
+#: build/blocks/datatable/block.json
+msgctxt "block keyword"
+msgid "columns"
+msgstr ""
+
+#: build/blocks/datatable/block.json
+msgctxt "block description"
+msgid "Render paginated tabular data from CSV, JSON, Microsoft Excel, Google Sheets, or GitHub."
+msgstr ""
+
+#: build/blocks/postTable/block.json
+msgctxt "block title"
+msgid "Post Table"
+msgstr ""
+
+#: build/blocks/postTable/block.json
+msgctxt "block keyword"
+msgid "post"
+msgstr ""
+
+#: build/blocks/postTable/block.json
+msgctxt "block keyword"
+msgid "posts"
+msgstr ""
+
+#: build/blocks/postTable/block.json
+msgctxt "block keyword"
+msgid "blog"
+msgstr ""
+
+#: build/blocks/postTable/block.json
+#: build/blocks/productTable/block.json
+msgctxt "block keyword"
+msgid "pro"
+msgstr ""
+
+#: build/blocks/postTable/block.json
+msgctxt "block description"
+msgid "Display WordPress posts in a paginated table. Available with RioVizual Pro."
+msgstr ""
+
+#: build/blocks/pricingTable/block.json
+msgctxt "block title"
+msgid "Pricing Table"
+msgstr ""
+
+#: build/blocks/pricingTable/block.json
+#: build/blocks/tableBuilder/block.json
+msgctxt "block keyword"
+msgid "pricing table"
+msgstr ""
+
+#: build/blocks/pricingTable/block.json
+#: build/blocks/tableBuilder/block.json
+msgctxt "block keyword"
+msgid "builder"
+msgstr ""
+
+#: build/blocks/pricingTable/block.json
+#: build/blocks/tableBuilder/block.json
+msgctxt "block keyword"
+msgid "grid"
+msgstr ""
+
+#: build/blocks/pricingTable/block.json
+msgctxt "block description"
+msgid "Easily compare pricing plans for your products or services."
+msgstr ""
+
+#: build/blocks/productTable/block.json
+msgctxt "block title"
+msgid "Product Table"
+msgstr ""
+
+#: build/blocks/productTable/block.json
+msgctxt "block keyword"
+msgid "product"
+msgstr ""
+
+#: build/blocks/productTable/block.json
+msgctxt "block keyword"
+msgid "woocommerce"
+msgstr ""
+
+#: build/blocks/productTable/block.json
+msgctxt "block keyword"
+msgid "catalog"
+msgstr ""
+
+#: build/blocks/productTable/block.json
+msgctxt "block description"
+msgid "Display WooCommerce products in a paginated table. Available with RioVizual Pro."
+msgstr ""
+
+#: build/blocks/prosAndCons/block.json
+msgctxt "block title"
+msgid "Pros and Cons"
+msgstr ""
+
+#: build/blocks/prosAndCons/block.json
+msgctxt "block keyword"
+msgid "box"
+msgstr ""
+
+#: build/blocks/prosAndCons/block.json
+msgctxt "block keyword"
+msgid "pros"
+msgstr ""
+
+#: build/blocks/prosAndCons/block.json
+msgctxt "block keyword"
+msgid "cons"
+msgstr ""
+
+#: build/blocks/prosAndCons/block.json
+msgctxt "block keyword"
+msgid "pros and cons"
+msgstr ""
+
+#: build/blocks/prosAndCons/block.json
+msgctxt "block description"
+msgid "Highlight the benefits & drawbacks of products or services."
+msgstr ""
+
+#: build/blocks/tableBuilder/block.json
+msgctxt "block title"
+msgid "Table Builder"
+msgstr ""
+
+#: build/blocks/tableBuilder/block.json
+msgctxt "block keyword"
+msgid "cell"
+msgstr ""
+
+#: build/blocks/tableBuilder/block.json
+msgctxt "block keyword"
+msgid "spreadsheet"
+msgstr ""
+
+#: build/blocks/tableBuilder/block.json
+msgctxt "block keyword"
+msgid "layout"
+msgstr ""
+
+#: build/blocks/tableBuilder/block.json
+msgctxt "block description"
+msgid "Create responsive tables with drag-and-drop functionality."
 msgstr ""

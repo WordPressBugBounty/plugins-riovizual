@@ -13,6 +13,11 @@ class Utils {
 			'riovizual/pricingtable',
 			'riovizual/prosandcons',
 			'riovizual/tablebuilder',
+			'riovizual/datatable',
+			// Pro blocks — without Pro the free plugin registers locked
+			// "Pro" placeholders under the same names.
+			'riovizual/post-table',
+			'riovizual/product-table',
 		];
 	}
 
@@ -21,7 +26,10 @@ class Utils {
 			require_once ABSPATH . 'wp-admin/includes/plugin.php';
 		}
 
-		return is_plugin_active( self::PRO_PLUGIN_PATH );
+		// The constant is defined by riovizual-pro.php itself, so detection
+		// still works when the plugin folder isn't named "riovizual-pro"
+		// (e.g. a zip uploaded as "riovizual-pro-1.zip").
+		return defined( 'RIO_VIZUAL_PRO_VERSION' ) || is_plugin_active( self::PRO_PLUGIN_PATH );
 	}
 
 	public static function get_available_tables() {

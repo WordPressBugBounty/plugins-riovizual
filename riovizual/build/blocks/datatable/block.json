@@ -1,0 +1,190 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "riovizual/datatable",
+  "title": "Data Table",
+  "category": "riovizual",
+  "keywords": [
+    "table",
+    "data",
+    "datatable",
+    "rows",
+    "columns"
+  ],
+  "description": "Render paginated tabular data from CSV, JSON, Microsoft Excel, Google Sheets, or GitHub.",
+  "supports": {
+    "html": false,
+    "anchor": false,
+    "customClassName": false,
+    "customCSS": false,
+    "align": [
+      "left",
+      "center",
+      "right",
+      "wide",
+      "full"
+    ]
+  },
+  "textdomain": "riovizual",
+  "editorScript": "file:./../../editor-script.js",
+  "render": "file:./render.php",
+  "attributes": {
+    "blockId": {
+      "type": "string",
+      "default": ""
+    },
+    "preview": {
+      "type": "boolean",
+      "default": false
+    },
+    "_templateChosen": {
+      "type": "boolean",
+      "default": false
+    },
+    "align": {
+      "type": "string",
+      "default": "wide"
+    },
+    "sourceType": {
+      "type": "string",
+      "default": "csv"
+    },
+    "sourceConfig": {
+      "type": "object",
+      "default": {
+        "file_path": "",
+        "url": "",
+        "sheet_url": "",
+        "github_url": ""
+      }
+    },
+    "page": {
+      "type": "number",
+      "default": 1
+    },
+    "perPage": {
+      "type": "number",
+      "default": 10
+    },
+    "search": {
+      "type": "string",
+      "default": ""
+    },
+    "tableSettings": {
+      "type": "object",
+      "default": {
+        "enableSearch": true,
+        "enablePagination": true,
+        "rowsPerPage": 10,
+        "enableSorting": true,
+        "enableColumnFilters": false,
+        "enableServerSorting": false,
+        "enableGrouping": false,
+        "groupBy": "",
+        "enableColumnVisibility": false,
+        "enableRowSelection": false,
+        "enableExportCsv": false,
+        "enableExportJson": false,
+        "enableStickyHeader": false,
+        "tableMaxHeight": 0,
+        "enableVirtualization": false,
+        "pagination": {
+          "mode": "numbered",
+          "rowsPerPage": 10,
+          "rowsPerPageOptions": [
+            10,
+            20,
+            50,
+            100
+          ],
+          "position": "bottom",
+          "alignment": "right",
+          "showRowsPerPage": false,
+          "showRecordsInfo": false,
+          "resetOnFilter": true,
+          "persistInUrl": false,
+          "boundaryCount": 1,
+          "siblingCount": 2,
+          "showFirstLast": false,
+          "showPrevNext": true,
+          "initialVisible": 10,
+          "increment": 10,
+          "loadMoreLabel": "Load more",
+          "endLabel": "You've reached the end",
+          "scrollThreshold": 200,
+          "prevLabel": "",
+          "nextLabel": "",
+          "firstLabel": "",
+          "lastLabel": "",
+          "renderLimit": 0
+        }
+      }
+    },
+    "styleSettings": {
+      "type": "object",
+      "default": {
+        "tableLayout": "auto",
+        "stripedRows": false,
+        "hoverHighlight": true,
+        "showBorders": true,
+        "compactMode": false,
+        "fontSize": 14,
+        "fontFamily": "",
+        "textColor": "#1f2937",
+        "headerBg": "#f5f6f8",
+        "headerText": "#111827",
+        "headerFontWeight": "600",
+        "headerTextTransform": "none",
+        "rowBg": "#ffffff",
+        "rowAltBg": "#f9fafb",
+        "rowText": "#374151",
+        "rowHoverBg": "#f3f4f6",
+        "borderColor": "#e5e7eb",
+        "borderWidth": 1,
+        "borderRadius": 6,
+        "cellPaddingY": 12,
+        "cellPaddingX": 12,
+        "pagination": {
+          "buttonBg": "#ffffff",
+          "buttonText": "#0f172a",
+          "buttonBorder": "#d0d5dd",
+          "buttonRadius": 6,
+          "buttonPaddingY": 6,
+          "buttonPaddingX": 12,
+          "buttonGap": 6,
+          "fontSize": 13,
+          "hoverBg": "#f3f4f6",
+          "hoverText": "#0f172a",
+          "activeBg": "#2563eb",
+          "activeText": "#ffffff",
+          "activeBorder": "#2563eb",
+          "disabledOpacity": 0.45,
+          "showLabels": true,
+          "prevLabel": "Prev",
+          "nextLabel": "Next",
+          "firstLabel": "«",
+          "lastLabel": "»"
+        }
+      }
+    },
+    "advancedSettings": {
+      "type": "object",
+      "default": {
+        "customClass": "",
+        "customCSS": ""
+      }
+    },
+    "tableColumns": {
+      "type": "array",
+      "default": []
+    },
+    "_columnSyncBaseline": {
+      "type": "string",
+      "default": ""
+    },
+    "_sourceArchive": {
+      "type": "object",
+      "default": {}
+    }
+  }
+}

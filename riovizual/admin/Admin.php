@@ -137,7 +137,8 @@ class Admin {
             'dashboardData' => get_option('_rio_vizual_dashboard'),
             'version'       => esc_attr(RIO_VIZUAL_VERSION),
             'nonce'         => wp_create_nonce('wp_rest'),
-            'isActive'      => Utils::is_pro_plugin_active()
+            'isActive'      => Utils::is_pro_plugin_active(),
+            'imagesUrl'     => esc_url( RIO_VIZUAL_ADMIN_URL . '/images/' ),
         ];
 
         if ($localized_data['isActive']) {
@@ -153,10 +154,12 @@ class Admin {
         wp_enqueue_script(
             'riodashboard-script',
             esc_url(RIO_VIZUAL_ADMIN_URL . '/dashboard/dashboard.js'),
-            ['react', 'react-dom', 'wp-element', 'wp-components', 'wp-api-fetch'],
+            ['react', 'react-dom', 'wp-element', 'wp-components', 'wp-api-fetch', 'wp-i18n'],
             esc_attr(RIO_VIZUAL_VERSION),
             true
         );
+
+        wp_set_script_translations('riodashboard-script', 'riovizual');
 
         wp_localize_script('riodashboard-script', 'rv_dashboard_data', $localized_data);
 

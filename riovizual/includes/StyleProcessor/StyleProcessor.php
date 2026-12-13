@@ -107,30 +107,39 @@ class StyleProcessor {
 	 */
 	public function output_styles_in_head($content) {
 
+		// `$post` is null on archive / search / 404 / category pages — any
+		// context where WP doesn't have a singular post in the loop. Guard
+		// before reading ->ID so this hook doesn't throw a PHP Warning on
+		// every non-singular request.
 		global $post;
-		$post_id = (int) $post->ID;
+		$post_id = ( $post instanceof \WP_Post ) ? (int) $post->ID : 0;
 
 		// generate style css
 		if ( ! empty( $this->css ) ) {
 			$this->add_inline_css( 'rv-styles' , $this->css );
 		}
-		else{
+		else if ( $post_id > 0 ) {
 			$styles = get_post_meta( $post_id, '_rio_vizual_css', true );
 			if( $styles ){
 				$this->add_inline_css( 'rv-styles' . $post_id , $styles );
 			}
 		}
- 
+
 		// generate google fonts link
 		if ( ! empty( $this->fonts ) ) {
 			self::add_fonts($this->fonts);
-		}else{
+		} else if ( $post_id > 0 ) {
 			self::rio_vizual_font_api( $post_id );
 		}
 		return $content;
 	}
 
 	public static function add_inline_css($handle, $css){
+		// Block CSS comes from block attributes (Contributor-editable).
+		// Valid CSS never contains "<", so stripping it stops a
+		// `</style><script>` breakout on WordPress versions that print
+		// inline styles without escaping.
+		$css = str_replace( '<', '', (string) $css );
 		wp_register_style( $handle, false, array(), RIO_VIZUAL_VERSION );
 		wp_enqueue_style( $handle );
 		wp_add_inline_style( $handle , $css );
