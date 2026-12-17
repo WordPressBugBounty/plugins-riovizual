@@ -60,6 +60,12 @@ class Settings {
 
 		check_ajax_referer( 'riovizual_divi_builder', 'nonce' );
 
+		// The nonce is printed for every visitor; only people who can
+		// build pages may preview tables here.
+		if ( ! current_user_can( 'edit_posts' ) ) {
+			wp_send_json_error( [ 'message' => __( 'Sorry, you are not allowed to preview this table.', 'riovizual' ) ], 403 );
+		}
+
 		add_action(
 			'riovizual_frontend_output',
 			static function () {

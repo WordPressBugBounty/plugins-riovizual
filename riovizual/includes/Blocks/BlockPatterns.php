@@ -44,6 +44,61 @@ class BlockPatterns {
 		foreach ( $this->get_patterns() as $slug => $pattern ) {
 			register_block_pattern( 'riovizual/' . $slug, $pattern );
 		}
+
+		$this->register_template_patterns();
+	}
+
+	/**
+	 * Table Builder templates as patterns,
+	 * so they show in the inserter's Patterns tab and in pattern search.
+	 *
+	 * The markup lives in includes/Blocks/patterns/ — one file per pattern,
+	 * generated from each block's free templates. From WordPress 6.5 the
+	 * file is only read when the pattern is actually needed.
+	 */
+	protected function register_template_patterns() {
+		$dir   = __DIR__ . '/patterns/';
+		$index = $dir . 'index.json';
+		if ( ! is_readable( $index ) ) {
+			return;
+		}
+
+		$list = json_decode( (string) file_get_contents( $index ), true ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
+		if ( ! is_array( $list ) ) {
+			return;
+		}
+
+		$registry  = \WP_Block_Patterns_Registry::get_instance();
+		$lazy_load = version_compare( get_bloginfo( 'version' ), '6.5', '>=' );
+
+		foreach ( $list as $item ) {
+			if ( empty( $item['slug'] ) || empty( $item['file'] ) || empty( $item['block'] ) ) {
+				continue;
+			}
+			$name = 'riovizual/' . sanitize_key( $item['slug'] );
+			$file = $dir . basename( $item['file'] );
+			if ( $registry->is_registered( $name ) || ! is_readable( $file ) ) {
+				continue;
+			}
+
+			$args = [
+				'title'         => $item['title'],
+				'categories'    => [ self::CATEGORY_SLUG ],
+				'keywords'      => isset( $item['keywords'] ) ? (array) $item['keywords'] : [],
+				'blockTypes'    => [ $item['block'] ],
+				'viewportWidth' => 1100,
+			];
+
+			if ( $lazy_load ) {
+				$args['filePath'] = $file;
+			} else {
+				ob_start();
+				include $file;
+				$args['content'] = (string) ob_get_clean();
+			}
+
+			register_block_pattern( $name, $args );
+		}
 	}
 
 	/**

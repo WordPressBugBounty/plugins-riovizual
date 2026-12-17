@@ -4,7 +4,7 @@ Tags: table, table builder, pricing table, comparison table, data table
 Requires at least: 6.4
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 3.1.0
+Stable tag: 3.1.1
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -20,7 +20,7 @@ https://www.youtube.com/watch?v=mv4T0fVNhcU
 
 = Six Table Types, Four of Them Free =
 
-* **Table Builder (Free):** Build comparison tables, feature grids, and spec sheets cell by cell, with images, buttons, star ratings, and icons in any cell. [Learn more](https://riovizual.com/features/table-builder/)
+* **Table Builder (Free):** Build comparison tables, feature grids, and spec sheets cell by cell, or paste a whole table from Google Sheets, Excel, or Google Docs, with images, buttons, star ratings, and icons in any cell. [Learn more](https://riovizual.com/features/table-builder/)
 * **Pricing Table (Free):** Show plans side by side with ribbons, a featured plan, and a monthly or yearly toggle, so buyers find their plan faster. [Learn more](https://riovizual.com/features/pricing-table/)
 * **Pros and Cons (Free):** Sum up any review in two side-by-side boxes, with custom icons and built-in review schema that search engines can read. [Learn more](https://riovizual.com/features/pros-cons/)
 * **Data Table (Free):** Turn a CSV or JSON file into a table visitors can search, sort, and page through. Pro adds Excel, Google Sheets, and GitHub sources. [Learn more](https://riovizual.com/features/data-table/)
@@ -31,8 +31,10 @@ https://www.youtube.com/watch?v=mv4T0fVNhcU
 
 Build any table where you type the content yourself, such as product comparisons, feature grids, spec sheets, and schedules.
 
+* Create a table by pasting: copy cells from Google Sheets, Excel, Google Docs, Word, a web page, or a CSV file and paste them into any cell. The table adds the rows and columns it needs, and copied images and buttons arrive as Image and Button elements.
 * Drag and drop 6 free elements into any cell: Text, Image, Button, List, Icon, and Shortcode.
 * Start from 23 free templates, or build from scratch with your own rows, columns, header, and footer.
+* Move between cells with Tab, Shift+Tab, and the arrow keys. Tab in the last cell adds a new row.
 * Merge any rectangle of cells, then unmerge it later from the same Table menu.
 * Copy, cut, paste, move, or duplicate rows, columns, and elements from a right-click menu.
 * Select cells in bulk with Ctrl or Cmd, or a whole range with Shift.
@@ -187,7 +189,7 @@ RioVizual adds its own module to Elementor, Divi, Bricks, Beaver Builder, and Ox
 
 = Can I build a table from a CSV file or Google Sheets? =
 
-Data Table reads CSV and JSON files in the free version, and Excel, Google Sheets, and GitHub files in RioVizual Pro. It detects the columns, loads up to 20,000 rows, and re-reads the source automatically.
+Yes, in two ways. To type and style the table yourself, copy the cells from Google Sheets, Excel, Google Docs, or Word and paste them into a Table Builder cell, and the table grows to fit. To show data that stays linked to its file, use Data Table: it reads CSV and JSON files in the free version, and Excel, Google Sheets, and GitHub files in RioVizual Pro. It detects the columns, loads up to 20,000 rows, and re-reads the source automatically.
 
 = Can I move my existing tables to RioVizual? =
 
@@ -232,6 +234,58 @@ Ask in the WordPress.org support forum or email support@wprio.com. You can also 
 
 == Changelog ==
 
+= 3.1.1 - 17 December 2026 =
+
+* Security: Data Table no longer fetches private or internal network addresses from CSV or JSON URLs, for any user. Sites that need an internal source can allow it with the `rvh_dt_allow_private_remote_urls` filter.
+* Security: Closed other ways to reach internal addresses (IPv6 and other address forms).
+* Security: Data Table reads only data files (CSV, JSON, spreadsheets) from the uploads folder, and never from protected folders such as WooCommerce paid downloads or logs.
+* Security: RioVizual dashboard settings are no longer added to other admin pages, so other users can't see them.
+* Security: The [riovizual] shortcode no longer shows password-protected tables, and the Divi preview needs page-editing rights.
+* Security: Visitors can no longer change the query parameters saved in a JSON source URL.
+* Security: Data Table data links now only work for the published post the table is in. Links in cached pages keep working for 14 days.
+* Security: Tables added by Contributors and Authors keep their limits even when an admin previews them. Thanks to Priyanshu Kumar Thakur for reporting this.
+* Security: Custom CSS from users who can't add HTML can no longer load files from other sites.
+* Security: Data Table colour, font and size settings can no longer be used to add CSS that loads files from other sites.
+* Security: Visitors can no longer make a JSON-source table fetch and store a new copy of the feed for every search or page they send.
+* Security: Data links made in editor previews are no longer valid for visitors.
+* Security: The visitor CSV export turns cells that start with =, +, - or @ into text, so they don't run as formulas in spreadsheets.
+* Added: Table Builder - paste cells from Excel, Google Sheets, Google Docs, Word, web pages or CSV into any cell, and the table grows to fit. Copied images and buttons become Image and Button elements.
+* Added: Table Builder - "Convert to RioVizual" button on the WordPress Table block keeps its content.
+* Added: Table Builder - Tab, Shift+Tab and arrow keys move between cells; Tab in the last cell adds a row.
+* Added: Table Builder templates are now available as block patterns.
+* Added: Pros & Cons - "Equal Height Boxes" option makes the pros and cons boxes the same height.
+* Added: Pros & Cons - paste a list into an item and each line becomes its own item. Text with "Pros:" and "Cons:" headings fills both columns.
+* Added: "Phone preview" toolbar button for Table Builder, Pros & Cons, Pricing Table and Data Table shows just that block at phone or tablet width, with its mobile settings beside it so you can change them and see the result.
+* Improved: Table Builder - one click on a row or column bar selects it and opens its menu (insert, duplicate, move, copy, cut, delete); no right-click needed.
+* Improved: Table Builder - bolder, labelled add buttons for rows, columns and cell elements.
+* Added: Default button in Style presets to restore the table's style from before a preset was applied.
+* Added: Hover border color for pagination buttons.
+* Added: Outline style, border width and border color for button columns.
+* Added: Card title background for stacked cards on phones.
+* Added: Hover state for multi-checkbox filters.
+* Added: Star display for filters on star rating columns, including the range slider.
+* Improved: Google Fonts picked in Typography now load on the page.
+* Improved: Font weight replaces the separate Bold button.
+* Improved: Search box border width moved to the Default state.
+* Improved: Smaller inline CSS output.
+* Improved: Filter item counts now use the item's text color, size and weight.
+* Improved: Clearer license messages and status on the license page, with an option to remove a license from the site.
+* Fixed: Image lightbox showed the small thumbnail instead of the full image.
+* Fixed: Column text color did not apply to linked text.
+* Fixed: Double border under the last row when the outer border is on.
+* Fixed: Pagination settings did not update live in the editor.
+* Fixed: Range slider filter did not work on HTML price columns.
+* Fixed: Filter dropdown scrolled the page to the top when opened.
+* Fixed: Copy link share button did nothing on non-HTTPS sites.
+* Fixed: Image lightbox needed two clicks to close on pages with more than one table.
+* Fixed: Active colors did not apply to checked Category and Tag filter items.
+* Fixed: Pros & Cons list items could be dragged outside the settings panel.
+* Fixed: Data Table, Post Table and Product Table showed "This table could not be loaded right now" to visitors on cached pages.
+* Fixed: Elements could not be dragged between cells in the block editor (Table Builder and Pricing Table).
+* Fixed: Style changes in Table Builder could not be undone.
+* Fixed: Rounded table corners hid the row and column add buttons in the editor.
+* Fixed: Minor bugs.
+
 = 3.1.0 - 12 December 2026 =
 
 * Introduced: Data Table, with CSV and JSON sources, search, sorting, pagination, export, and phone layouts.
@@ -249,6 +303,10 @@ Ask in the WordPress.org support forum or email support@wprio.com. You can also 
 [View the full changelog for all versions](https://riovizual.com/changelog/)
 
 == Upgrade Notice ==
+
+= 3.1.1 =
+
+Important security fixes for Data Table and custom CSS. Adds copy-paste from spreadsheets and documents and keyboard navigation to Table Builder, a phone preview for every table block, list pasting and equal height boxes for Pros & Cons, plus new style options and table, filter and pagination fixes.
 
 = 3.1.0 =
 

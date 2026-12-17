@@ -133,13 +133,23 @@ class Admin {
      */
     public function enqueue_dashboard_assets() {
 
+        // The block editor only needs `isActive` (Pro on/off). The
+        // dashboard settings — which include the Pro license — go only
+        // to admins on RioVizual's own pages; this runs on every admin
+        // page for every user, Contributors and Subscribers included.
+        $is_dashboard_page = isset( $_GET['page'] ) && strpos( sanitize_key( wp_unslash( $_GET['page'] ) ), 'riovizual' ) === 0; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+        $full_data         = $is_dashboard_page && current_user_can( 'manage_options' );
+
         $localized_data = [
-            'dashboardData' => get_option('_rio_vizual_dashboard'),
-            'version'       => esc_attr(RIO_VIZUAL_VERSION),
-            'nonce'         => wp_create_nonce('wp_rest'),
-            'isActive'      => Utils::is_pro_plugin_active(),
-            'imagesUrl'     => esc_url( RIO_VIZUAL_ADMIN_URL . '/images/' ),
+            'version'   => esc_attr(RIO_VIZUAL_VERSION),
+            'isActive'  => Utils::is_pro_plugin_active(),
+            'imagesUrl' => esc_url( RIO_VIZUAL_ADMIN_URL . '/images/' ),
         ];
+
+        if ( $full_data ) {
+            $localized_data['dashboardData'] = get_option('_rio_vizual_dashboard');
+            $localized_data['nonce']         = wp_create_nonce('wp_rest');
+        }
 
         if ($localized_data['isActive']) {
             $localized_data['pro_version'] = esc_attr(RIO_VIZUAL_PRO_VERSION);
@@ -147,7 +157,7 @@ class Admin {
 
         $current_user = wp_get_current_user();
 
-        if ($current_user->exists()) {
+        if ( $full_data && $current_user->exists() ) {
             $localized_data['username'] = esc_html($current_user->user_login);
         }
 

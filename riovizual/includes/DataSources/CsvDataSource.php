@@ -315,7 +315,7 @@ class CsvDataSource extends DataSourceAbstract {
 			if ( $real === false || ! is_file( $real ) ) {
 				continue;
 			}
-			if ( strpos( $real, $base_real . DIRECTORY_SEPARATOR ) === 0 ) {
+			if ( self::is_readable_data_file( $real, $base_real ) ) {
 				return $real;
 			}
 		}

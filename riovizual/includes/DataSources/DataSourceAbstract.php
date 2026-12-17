@@ -30,16 +30,21 @@ abstract class DataSourceAbstract implements DataSourceInterface {
 	}
 
 	/**
-	 * Whether the current user may fetch private / internal URLs (e.g. a
-	 * local API while building a table). Admins only — Contributors,
-	 * Authors and Editors are held to the same public-host rule as
-	 * visitors. Filterable via `rvh_dt_allow_private_remote_urls`.
+	 * Whether private / internal URLs (loopback, RFC1918, link-local,
+	 * cloud metadata…) may be fetched. Off for everyone by default.
+	 *
+	 * This used to follow the *viewer* (admins allowed). The URL comes
+	 * from block content, which any Contributor can write, so an admin
+	 * previewing a pending post (or opening it in the editor) made the
+	 * server fetch the Contributor's internal URL unguarded — a stored
+	 * SSRF. Who wrote the URL can't be told reliably (synced patterns,
+	 * revisions, other users editing), so the only safe default is "no".
+	 *
+	 * Sites that really read from an internal API can opt in:
+	 *   add_filter( 'rvh_dt_allow_private_remote_urls', '__return_true' );
 	 */
 	protected static function can_fetch_private_urls(): bool {
-		return (bool) apply_filters(
-			'rvh_dt_allow_private_remote_urls',
-			current_user_can( 'manage_options' )
-		);
+		return (bool) apply_filters( 'rvh_dt_allow_private_remote_urls', false );
 	}
 
 	/**
@@ -142,19 +147,57 @@ abstract class DataSourceAbstract implements DataSourceInterface {
 	 * @return bool
 	 */
 	protected static function is_public_ip( string $ip ): bool {
-		// IPv4-mapped IPv6 (::ffff:127.0.0.1) — judge the embedded IPv4.
-		if ( preg_match( '/^::ffff:(\d{1,3}(?:\.\d{1,3}){3})$/i', $ip, $m ) ) {
-			$ip = $m[1];
+		// Normalise first: the same address has many spellings
+		// (::ffff:7f00:1, 0:0:0:0:0:ffff:127.0.0.1, 64:ff9b::7f00:1 …),
+		// and PHP's range flags only understand some of them.
+		$bin = @inet_pton( $ip ); // phpcs:ignore WordPress.PHP.NoSilencedErrors
+		if ( $bin === false ) {
+			return false;
 		}
+
+		if ( strlen( $bin ) === 16 ) {
+			$zero10 = str_repeat( "\0", 10 );
+			$embedded = null;
+			if ( substr( $bin, 0, 12 ) === $zero10 . "\xff\xff" || substr( $bin, 0, 12 ) === $zero10 . "\0\0" ) {
+				$embedded = substr( $bin, 12, 4 ); // IPv4-mapped / IPv4-compatible (also :: and ::1)
+			} elseif ( substr( $bin, 0, 12 ) === "\x00\x64\xff\x9b" . str_repeat( "\0", 8 ) ) {
+				$embedded = substr( $bin, 12, 4 ); // NAT64 64:ff9b::/96
+			} elseif ( substr( $bin, 0, 2 ) === "\x20\x02" ) {
+				$embedded = substr( $bin, 2, 4 );  // 6to4 2002::/16
+			}
+			if ( $embedded !== null ) {
+				return self::is_public_ip( (string) inet_ntop( $embedded ) );
+			}
+
+			$b0 = ord( $bin[0] );
+			$b1 = ord( $bin[1] );
+			if ( $b0 === 0xff                                   // multicast ff00::/8
+				|| ( $b0 === 0xfe && ( $b1 & 0xc0 ) === 0x80 )  // link-local fe80::/10
+				|| ( $b0 === 0xfe && ( $b1 & 0xc0 ) === 0xc0 )  // site-local fec0::/10
+				|| ( $b0 & 0xfe ) === 0xfc                       // unique local fc00::/7
+				|| substr( $bin, 0, 4 ) === "\x20\x01\x00\x00"  // Teredo 2001::/32 (hides an IPv4)
+				|| substr( $bin, 0, 4 ) === "\x20\x01\x0d\xb8"  // documentation 2001:db8::/32
+				|| substr( $bin, 0, 6 ) === "\x00\x64\xff\x9b\x00\x01" // local NAT64 64:ff9b:1::/48
+			) {
+				return false;
+			}
+		}
+
+		$ip = (string) inet_ntop( $bin ); // canonical form
 
 		if ( ! filter_var( $ip, FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE ) ) {
 			return false;
 		}
 
-		// Ranges PHP's filter does not cover.
-		if ( filter_var( $ip, FILTER_VALIDATE_IP, FILTER_FLAG_IPV4 ) ) {
-			$long = ip2long( $ip );
-			foreach ( [ [ '100.64.0.0', 10 ], [ '192.0.0.0', 24 ], [ '198.18.0.0', 15 ] ] as $range ) {
+		// IPv4 ranges PHP's filter does not cover.
+		if ( strlen( $bin ) === 4 ) {
+			$long   = ip2long( $ip );
+			$ranges = [
+				[ '0.0.0.0', 8 ], [ '100.64.0.0', 10 ], [ '192.0.0.0', 24 ], [ '192.0.2.0', 24 ],
+				[ '192.88.99.0', 24 ], [ '198.18.0.0', 15 ], [ '198.51.100.0', 24 ], [ '203.0.113.0', 24 ],
+				[ '224.0.0.0', 4 ], [ '240.0.0.0', 4 ],
+			];
+			foreach ( $ranges as $range ) {
 				$mask = -1 << ( 32 - $range[1] );
 				if ( ( $long & $mask ) === ( ip2long( $range[0] ) & $mask ) ) {
 					return false;
@@ -180,6 +223,46 @@ abstract class DataSourceAbstract implements DataSourceInterface {
 		return strpos( set_url_scheme( $url, 'http' ), $base ) === 0;
 	}
 
+	/**
+	 * Whether a file already resolved inside the uploads folder may be
+	 * read as table data. Only data file types, and never from a folder
+	 * another plugin has locked down (WooCommerce paid downloads and
+	 * logs, form uploads, backups …) — reading from disk skips the web
+	 * server's deny rules, so a Contributor could otherwise read them.
+	 *
+	 * @param string $real      realpath() of the file.
+	 * @param string $base_real realpath() of the uploads folder.
+	 */
+	public static function is_readable_data_file( string $real, string $base_real ): bool {
+		if ( strpos( $real, $base_real . DIRECTORY_SEPARATOR ) !== 0 || ! is_file( $real ) ) {
+			return false;
+		}
+
+		$allowed = (array) apply_filters(
+			'rvh_dt_allowed_file_extensions',
+			[ 'csv', 'tsv', 'txt', 'json', 'xlsx', 'xlsm', 'xls', 'ods' ]
+		);
+		$ext = strtolower( pathinfo( $real, PATHINFO_EXTENSION ) );
+		if ( ! in_array( $ext, $allowed, true ) ) {
+			return false;
+		}
+
+		$denied = (array) apply_filters(
+			'rvh_dt_denied_upload_dirs',
+			[ 'woocommerce_uploads', 'wc-logs', 'edd', 'gravity_forms', 'wpforms', 'backups', 'backup' ]
+		);
+		// Every folder between uploads/ and the file (uploads/ itself may
+		// legitimately hold an .htaccess from a security plugin).
+		$dir = dirname( $real );
+		while ( strlen( $dir ) > strlen( $base_real ) && strpos( $dir, $base_real . DIRECTORY_SEPARATOR ) === 0 ) {
+			if ( in_array( strtolower( basename( $dir ) ), $denied, true ) || file_exists( $dir . DIRECTORY_SEPARATOR . '.htaccess' ) ) {
+				return false;
+			}
+			$dir = dirname( $dir );
+		}
+		return true;
+	}
+
 	protected static function uploads_path_for_url( string $url ): string {
 		$uploads = wp_get_upload_dir();
 		if ( empty( $uploads['baseurl'] ) || empty( $uploads['basedir'] ) ) {
@@ -197,7 +280,7 @@ abstract class DataSourceAbstract implements DataSourceInterface {
 		if ( $base_real === false || $real === false || ! is_file( $real ) ) {
 			return '';
 		}
-		return strpos( $real, $base_real . DIRECTORY_SEPARATOR ) === 0 ? $real : '';
+		return self::is_readable_data_file( $real, $base_real ) ? $real : '';
 	}
 
 	/**
@@ -231,6 +314,12 @@ abstract class DataSourceAbstract implements DataSourceInterface {
 		}
 		if ( $local !== '' ) {
 			$limit = ! empty( $args['limit_response_size'] ) ? (int) $args['limit_response_size'] : null;
+			// file_get_contents() reserves the full length up front, so
+			// a 25 MB cap cost 25 MB of memory even for a 1 KB file.
+			if ( $limit ) {
+				$size  = (int) @filesize( $local ); // phpcs:ignore WordPress.PHP.NoSilencedErrors
+				$limit = $size > 0 ? min( $limit, $size + 1 ) : $limit;
+			}
 			$body  = $limit
 				? (string) file_get_contents( $local, false, null, 0, $limit ) // phpcs:ignore
 				: (string) file_get_contents( $local ); // phpcs:ignore
@@ -248,7 +337,9 @@ abstract class DataSourceAbstract implements DataSourceInterface {
 		// re-download the file (a Google Sheet takes ~5 s). Editors always
 		// fetch fresh data, and refill the cache for visitors as they do.
 		$private   = self::can_fetch_private_urls();
-		$ttl       = (int) apply_filters( 'riovizual_remote_source_cache_ttl', 5 * MINUTE_IN_SECONDS, $url );
+		$no_cache  = ! empty( $args['rv_no_cache'] );
+		unset( $args['rv_no_cache'] );
+		$ttl       = $no_cache ? 0 : (int) apply_filters( 'riovizual_remote_source_cache_ttl', 5 * MINUTE_IN_SECONDS, $url );
 		$cache_key = 'rv_src_' . md5( $url . '|' . ( $args['limit_response_size'] ?? '' ) . '|' . ( $private ? 'p' : 'g' ) );
 		if ( $ttl > 0 && ! current_user_can( 'edit_posts' ) ) {
 			$cached = get_transient( $cache_key );

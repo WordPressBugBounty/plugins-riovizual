@@ -3,6 +3,7 @@
 namespace RioVizual\StyleProcessor;
 
 use RioVizual\Helpers\Utils;
+use RioVizual\Helpers\CssGuard;
 
 class StyleProcessor {
 
@@ -22,7 +23,7 @@ class StyleProcessor {
 	public function render_blocks( $block ) {
 		if ( isset( $block['blockName'] ) && in_array( $block['blockName'], Utils::default_blocks_list(), true ) ) {
 			if ( isset( $block['attrs']['styles'] ) ) {
-				$this->css .= $block['attrs']['styles'];
+				$this->css .= CssGuard::clean( (string) $block['attrs']['styles'] );
 			}
 			if ( isset( $block['attrs']['fontFamily'] ) ) {
 				$this->fonts .= $block['attrs']['fontFamily'] ? $block['attrs']['fontFamily'].'&' : '';
@@ -121,6 +122,7 @@ class StyleProcessor {
 		else if ( $post_id > 0 ) {
 			$styles = get_post_meta( $post_id, '_rio_vizual_css', true );
 			if( $styles ){
+				$styles = CssGuard::clean( (string) $styles, (int) $post->post_author );
 				$this->add_inline_css( 'rv-styles' . $post_id , $styles );
 			}
 		}

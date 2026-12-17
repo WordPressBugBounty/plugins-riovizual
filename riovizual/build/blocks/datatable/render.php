@@ -49,6 +49,8 @@ $rv_table_columns     = isset( $rv_attrs['tableColumns'] ) && is_array( $rv_attr
 
 $rv_custom_class = isset( $rv_advanced_settings['customClass'] ) ? sanitize_text_field( $rv_advanced_settings['customClass'] ) : '';
 $rv_custom_css   = isset( $rv_advanced_settings['customCSS'] ) ? (string) $rv_advanced_settings['customCSS'] : '';
+// Contributor / Author CSS may not load files from other sites.
+$rv_custom_css   = class_exists( '\\RioVizual\\Helpers\\CssGuard' ) ? \RioVizual\Helpers\CssGuard::clean( $rv_custom_css ) : $rv_custom_css;
 
 // ---------------------------------------------------------------------
 // Build the JSON payload that the React app reads

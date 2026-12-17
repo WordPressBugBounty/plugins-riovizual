@@ -71,6 +71,9 @@ class Assets {
 			array(
 				'proActive'     => Utils::is_pro_plugin_active(),
 				'pluginVersion' => RIO_VIZUAL_VERSION,
+				// Lets the table retry without a nonce when a cached page
+				// carries an expired one (see restGet in useDataTableApi.js).
+				'restUrl'       => esc_url_raw( rest_url() ),
 			)
 		);
 	}

@@ -49,6 +49,30 @@ class JsonDataSource extends DataSourceAbstract {
 			$query_vars['direction'] = $args['sort']['direction'];
 		}
 
+		// Visitors: the page itself always asks for page 1 of up to 20000
+		// rows and searches in the browser. Ask the remote API for exactly
+		// that, so visitors can't make the site fetch and cache a new copy
+		// of the feed for every made-up page, size or search.
+		$no_cache = false;
+		if ( ! current_user_can( 'edit_posts' ) ) {
+			$query_vars['page']     = 1;
+			$query_vars['per_page'] = 20000;
+			unset( $query_vars['search'] );
+			// Server sorting stays, but isn't stored: each sort order
+			// would otherwise be its own cached copy.
+			$no_cache = isset( $query_vars['sort'] );
+		}
+
+		// Never override a parameter the table's author put in the URL
+		// (visitors could otherwise change what the signed URL asks the
+		// remote API for), and keep visitor search short.
+		$existing = [];
+		wp_parse_str( (string) wp_parse_url( $endpoint, PHP_URL_QUERY ), $existing );
+		$query_vars = array_diff_key( $query_vars, $existing );
+		if ( isset( $query_vars['search'] ) ) {
+			$query_vars['search'] = mb_substr( (string) $query_vars['search'], 0, 100 );
+		}
+
 		$url = add_query_arg( $query_vars, $endpoint );
 
 		// Cache the decoded body keyed by URL so the follow-up
@@ -73,6 +97,7 @@ class JsonDataSource extends DataSourceAbstract {
 			'redirection'         => 3,
 			'headers'             => [ 'Accept' => 'application/json' ],
 			'limit_response_size' => $cap > 0 ? $cap + 1 : null,
+			'rv_no_cache'         => $no_cache,
 		] );
 
 		if ( is_wp_error( $response ) ) {

@@ -82,7 +82,16 @@ class DataTableRoutes {
 		// post (private / drafts) in wp‑admin. Contributors and Authors
 		// only see their own content in wp‑admin, so they get the same
 		// hardening as visitors. Filterable via `rvh_dt_trusted_reader`.
-		if ( apply_filters( 'rvh_dt_trusted_reader', current_user_can( 'edit_others_posts' ) ) ) {
+		// A table placed by a Contributor / Author gets the same limits
+		// even when an Editor or Admin views it (e.g. previewing their
+		// pending post) — the settings were written by someone who
+		// can't read private content, so they don't run with the
+		// viewer's access. The signature says which post it came from.
+		$sig_post   = SourceSignature::post_id( (string) ( $params['source_sig'] ?? '' ) );
+		$sig_author = $sig_post ? (int) get_post_field( 'post_author', $sig_post ) : 0;
+		$untrusted_author = $sig_author > 0 && ! user_can( $sig_author, 'edit_others_posts' );
+
+		if ( ! $untrusted_author && apply_filters( 'rvh_dt_trusted_reader', current_user_can( 'edit_others_posts' ) ) ) {
 			return $params;
 		}
 
@@ -390,7 +399,7 @@ class DataTableRoutes {
 			'columns'     => $this->normalize_json_array( $params['columns'] ?? [] ),
 			'source_config' => $this->normalize_json_array( $params['source_config'] ?? [] ),
 			'source_sig'    => isset( $params['source_sig'] ) && is_string( $params['source_sig'] )
-				? preg_replace( '/[^a-f0-9]/', '', strtolower( $params['source_sig'] ) )
+				? preg_replace( '/[^a-f0-9.]/', '', strtolower( $params['source_sig'] ) )
 				: '',
 		];
 	}
